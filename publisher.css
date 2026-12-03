@@ -22,6 +22,7 @@
 .studio-app:focus-within, .studio-app:hover { border-color: var(--accent); }
 .studio-art { position: relative; min-height: 13rem; }
 .studio-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.studio-art .studio-mascot { left: 1%; bottom: 0; width: auto; height: 81%; object-fit: contain; }
 .studio-art span {
   position: absolute;
   inset: auto auto .65rem .65rem;
@@ -33,7 +34,7 @@
 }
 .studio-product { align-self: center; padding: clamp(1.3rem, 4vw, 3rem); }
 .studio-product img { display: block; width: 4.5rem; height: auto; margin-bottom: 1.15rem; }
-.studio-product h3 { font-size: clamp(1.7rem, 4vw, 3rem); letter-spacing: -.035em; }
+.studio-product h3 { transform: skewX(-5deg); transform-origin: bottom left; font-size: clamp(1.7rem, 4vw, 3rem); letter-spacing: -.035em; }
 .studio-product p { margin-top: .6rem; }
 .product-link { color: var(--ink); }
 .product-link:hover { color: var(--accent); }
