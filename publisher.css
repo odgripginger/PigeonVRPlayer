@@ -8,8 +8,9 @@
 }
 .studio-intro h1 span { color: var(--accent); }
 .studio-intro p { font-size: clamp(1rem, 2vw, 1.25rem); }
-.studio-apps { border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.studio-apps h2 { margin-bottom: 1.25rem; font-size: clamp(1.65rem, 4vw, 3rem); letter-spacing: -.035em; }
+.studio-section { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.studio-section + .studio-section { margin-top: clamp(2.4rem, 6vw, 5rem); }
+.studio-section h2 { margin-bottom: 1.25rem; font-size: clamp(1.65rem, 4vw, 3rem); letter-spacing: -.035em; }
 .studio-app {
   position: relative;
   display: grid;
@@ -40,6 +41,19 @@
 .product-link:hover { color: var(--accent); }
 .product-link::after { position: absolute; inset: 0; content: ""; }
 
+.team-member {
+  display: grid;
+  grid-template-columns: clamp(10rem, 18vw, 14rem) minmax(0, 65ch);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.team-member img { width: 100%; height: auto; border-radius: 50%; }
+.team-member h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.035em; }
+.member-location { margin-block: .25rem .75rem; font-size: .95rem; }
+.team-member a { display: inline-block; margin-top: .85rem; font-weight: 600; }
+
 @media (max-width: 44rem) {
   .studio-app { grid-template-columns: minmax(0, 1fr); }
+  .team-member { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .team-member img { width: 8rem; }
 }
