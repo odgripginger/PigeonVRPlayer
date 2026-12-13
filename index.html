@@ -4,45 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d17">
-  <meta name="description" content="Rosetta Studios develops and publishes PigeonVR Player, a video player for virtual reality.">
-  <title>Rosetta Studios</title>
+  <meta name="description" content="Meet Rosetta Studios, the team behind PigeonVR Player for Meta Quest. Explore local 2D, 3D and immersive video playback and preview Custom Theaters.">
+  <title>Rosetta Studios — Creators of PigeonVR Player</title>
   <link rel="canonical" href="https://rosettaindia.com/">
+  <link rel="icon" type="image/svg+xml" href="./assets/rosetta.svg">
+  <meta property="og:title" content="Rosetta Studios — Creators of PigeonVR Player">
+  <meta property="og:description" content="Watch your own movies on Meta Quest and see what’s coming to PigeonVR Player.">
+  <meta property="og:url" content="https://rosettaindia.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://rosettaindia.com/PigeonVRPlayer/assets/custom-theaters-share.jpg">
+  <meta property="og:image:alt" content="PigeonVR’s mascot beside an illustrated cinema on the moon.">
   <link rel="stylesheet" href="./PigeonVRPlayer/styles.css">
   <link rel="stylesheet" href="./publisher.css">
+  <script src="./publisher.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-current="page">Rosetta Studios</a>
+      <a class="brand" href="./" aria-current="page"><img src="./assets/rosetta.svg" width="34" height="34" alt="">Rosetta Studios</a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="#apps">Our apps</a>
+        <a href="#apps">Our app</a>
+        <a href="#updates">Updates</a>
         <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+        <a href="/PigeonVRPlayer/support">Support <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap studio">
+  <main id="main">
     <section class="studio-intro" aria-labelledby="studio-title">
-      <h1 id="studio-title">Rosetta<br>Studios<span>.</span></h1>
-      <p>Developer and publisher of PigeonVR Player.</p>
-    </section>
-    <section class="studio-section" id="apps" aria-labelledby="apps-title">
-      <h2 id="apps-title">Our apps</h2>
-      <article class="studio-app">
-        <div class="studio-art">
-          <img src="./PigeonVRPlayer/assets/lunar-theater.webp" srcset="./PigeonVRPlayer/assets/lunar-theater-small.webp 720w, ./PigeonVRPlayer/assets/lunar-theater.webp 1672w" sizes="(max-width: 44rem) 92vw, 44rem" alt="" width="1672" height="941">
-          <img class="studio-mascot" src="./PigeonVRPlayer/assets/pigeon-mascot.webp" alt="" width="512" height="512">
-          <span>Concept artwork</span>
+      <img class="intro-art" src="./PigeonVRPlayer/assets/lunar-theater.webp"
+        srcset="./PigeonVRPlayer/assets/lunar-theater-small.webp 720w, ./PigeonVRPlayer/assets/lunar-theater.webp 1672w"
+        sizes="100vw" width="1672" height="941" alt="" fetchpriority="high">
+      <div class="wrap intro-content">
+        <h1 id="studio-title">Rosetta<br>Studios<span>.</span></h1>
+        <p>We make PigeonVR Player, a personal cinema for watching your own movies on Meta Quest.</p>
+        <div class="hero-actions">
+          <a class="button" href="#apps">Explore PigeonVR <span aria-hidden="true">↓</span></a>
+          <a class="watch" href="./assets/custom-theaters-teaser.mp4" aria-label="Watch the Custom Theaters teaser">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M10 7.6v8.8l7-4.4z"/></svg>
+            Watch teaser
+          </a>
         </div>
-        <div class="studio-product">
-          <img src="./PigeonVRPlayer/assets/pigeon-player-icon.png" alt="" width="72" height="72">
-          <h3><a class="product-link" href="/PigeonVRPlayer">PigeonVR Player</a></h3>
-          <p>Watch your movies on Meta Quest and preview the upcoming Custom Theaters update.</p>
-        </div>
-      </article>
+      </div>
+      <span class="art-credit">Lunar theater · Concept art</span>
     </section>
-    <section class="studio-section" id="team" aria-labelledby="team-title">
-      <h2 id="team-title">Meet the team</h2>
+
+    <section class="wrap studio-section" id="apps" aria-labelledby="apps-title">
+      <div class="app-heading">
+        <img src="./PigeonVRPlayer/assets/pigeon-player-icon.png" alt="" width="96" height="96">
+        <div>
+          <p class="eyebrow">Meta Quest · Early access</p>
+          <h2 id="apps-title">PigeonVR Player</h2>
+        </div>
+        <div class="app-links">
+          <a class="button button-outline" href="https://www.meta.com/experiences/pigeonvr-player/1457178164142179/">View on Meta Quest <span aria-hidden="true">↗</span></a>
+          <a href="/PigeonVRPlayer">App details <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="playback">
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="21" rx="4"/><path d="M13 11v9l8-4.5z"/></svg>
+          <h3>Play your own files</h3>
+          <p>Open a movie stored on your headset. PigeonVR plays it locally, so your video stays on your Quest.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h16q4 0 5 5l1 8q0 5-5 5h-3q-2 0-4-3t-4 0q-2 3-4 3H7q-5 0-5-5l1-8q1-5 5-5Z"/><circle cx="10" cy="16" r="3"/><circle cx="22" cy="16" r="3"/></svg>
+          <h3>Watch in 2D or 3D</h3>
+          <p>Watch a standard film on a big virtual screen or choose side-by-side or over-under playback for a 3D movie.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 8q10 5 20 0M6 24q10-5 20 0"/></svg>
+          <h3>Explore 180° and 360°</h3>
+          <p>Match the viewing mode to your immersive video, then turn your head to explore the scene.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="update" id="updates" aria-labelledby="update-title">
+      <div class="wrap update-inner">
+        <figure>
+          <img src="./PigeonVRPlayer/assets/alpine-theater.webp"
+            srcset="./PigeonVRPlayer/assets/alpine-theater-small.webp 720w, ./PigeonVRPlayer/assets/alpine-theater.webp 1200w"
+            sizes="(max-width: 48rem) 92vw, (max-width: 83rem) 50vw, 41rem"
+            alt="A movie screen framed by snowy peaks and the northern lights." width="1200" height="675" loading="lazy">
+          <figcaption class="art-credit">Alpine theater · Concept art</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">In development</p>
+          <h2 id="update-title">Custom Theaters</h2>
+          <p>What if you could build a cinema under the northern lights? We’re working on a way to bring your own 3D room into PigeonVR Player.</p>
+          <p>You’ll be able to import a .glb file and adjust the seat height, screen distance and brightness for each theater.</p>
+          <a href="/PigeonVRPlayer#custom-theaters">Preview the update <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap studio-section split" id="team" aria-labelledby="team-title">
+      <div>
+        <p class="eyebrow">Rosetta Studios</p>
+        <h2 id="team-title">Meet the team</h2>
+      </div>
       <article class="team-member" aria-labelledby="om-name">
         <img src="./assets/om-shubham.webp" alt="Om Shubham" width="800" height="800" loading="lazy">
         <div>
@@ -53,12 +116,50 @@
         </div>
       </article>
     </section>
+
+    <section class="wrap studio-section split" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow">PigeonVR Player</p>
+        <h2 id="faq-title">Common questions</h2>
+        <a href="/PigeonVRPlayer/support">Visit support <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>Will PigeonVR Player work on my headset?</summary>
+          <p>Check the <a href="https://www.meta.com/experiences/pigeonvr-player/1457178164142179/">Meta Horizon Store listing</a> for compatible Quest models, availability and pricing in your region.</p>
+        </details>
+        <details>
+          <summary>Does the player keep a watch history?</summary>
+          <p>No. PigeonVR Player doesn’t keep a playback history or upload your videos. Read our <a href="/PigeonVRPlayer/privacy">privacy policy</a> for details.</p>
+        </details>
+        <details>
+          <summary>Can I try the theaters shown here?</summary>
+          <p>The lunar and alpine cinemas are illustrations of what you could build. The upcoming Custom Theaters update will let you import your own self-contained .glb model up to 50 MB.</p>
+        </details>
+        <details>
+          <summary>What if a video won’t play?</summary>
+          <p>Reopen the app and try another file. If the problem continues, check for app and headset updates. Our <a href="/PigeonVRPlayer/support#playback">playback guide</a> walks you through the next steps.</p>
+        </details>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><strong>Rosetta Studios</strong></p>
-      <nav aria-label="Footer"><a href="/PigeonVRPlayer/privacy">PigeonVR Player Privacy Policy</a></nav>
+      <a class="brand" href="#top"><img src="./assets/rosetta.svg" width="30" height="30" alt="">Rosetta Studios</a>
+      <nav aria-label="Footer">
+        <a href="/PigeonVRPlayer/support">Support</a>
+        <a href="/PigeonVRPlayer/privacy">Privacy</a>
+        <a href="/PigeonVRPlayer/data-deletion">Data deletion</a>
+        <a href="/PigeonVRPlayer/terms">Terms</a>
+      </nav>
     </div>
   </footer>
+  <dialog aria-labelledby="teaser-title">
+    <div class="teaser-heading">
+      <h2 id="teaser-title">Custom Theaters preview</h2>
+      <form method="dialog"><button aria-label="Close teaser" autofocus>×</button></form>
+    </div>
+    <video controls playsinline muted preload="none" aria-label="Silent concept teaser showing the lunar and alpine theaters and the option to import a 3D model."></video>
+  </dialog>
 </body>
 </html>
