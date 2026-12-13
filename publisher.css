@@ -137,7 +137,7 @@ dialog {
   border-radius: .9rem;
   background: var(--bg);
   color: var(--ink);
-  width: min(92vw, 26rem);
+  width: min(92vw, 60rem);
 }
 dialog::backdrop { background: #06020ddd; }
 .teaser-heading { display: flex; align-items: center; justify-content: space-between; padding: .4rem .5rem .4rem 1rem; }
@@ -152,7 +152,8 @@ dialog::backdrop { background: #06020ddd; }
   cursor: pointer;
 }
 .teaser-heading button:hover { color: var(--accent); }
-video { display: block; width: 100%; aspect-ratio: 9/16; max-height: calc(90dvh - 4rem); background: black; }
+video:not([hidden]) { display: block; width: 100%; aspect-ratio: 16/9; max-height: calc(90dvh - 4rem); background: black; }
+.trailer-error { padding: 1rem 1rem 2rem; }
 
 @media (min-width: 100rem) {
   .intro-art { width: calc(50% + 50rem); }
