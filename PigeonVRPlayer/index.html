@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Watch your movies on Meta Quest with PigeonVR Player and preview the upcoming Custom Theaters update.">
+  <meta name="description" content="Stream movies from a shared PC or NAS folder over SMB. Import 3D rooms with Custom Theaters and watch 2D, 3D, VR180 and VR360 video on Meta Quest.">
   <meta name="theme-color" content="#100d17">
-  <title>PigeonVR Player — VR Video Player</title>
+  <title>PigeonVR Player for Meta Quest | Custom Theaters &amp; SMB Streaming</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PigeonVR Player · Custom Theaters preview">
-  <meta property="og:description" content="Where’s movie night? Preview the upcoming update for bringing your own 3D theater to Quest.">
+  <meta property="og:title" content="PigeonVR Player · Same film. Your theater.">
+  <meta property="og:description" content="Stream from your PC or NAS over SMB and watch your movies in a 3D theater you choose on Meta Quest.">
   <meta property="og:url" content="https://rosettaindia.com/PigeonVRPlayer">
   <meta property="og:image" content="https://rosettaindia.com/PigeonVRPlayer/assets/custom-theaters-share.jpg">
   <meta property="og:image:alt" content="PigeonVR’s sunglass-wearing pigeon beside an illustrated lunar cinema.">
@@ -22,7 +22,11 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/PigeonVRPlayer" aria-current="page"><img class="brand-mark" src="/PigeonVRPlayer/assets/pigeon-player-icon.png" alt="" width="36" height="36"><span>PigeonVR Player</span></a>
-      <nav class="header-nav" aria-label="Primary"><a href="/">Rosetta Studios</a><a href="/PigeonVRPlayer/support">Support</a><a href="/PigeonVRPlayer/privacy">Privacy</a></nav>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#custom-theaters">Custom Theaters</a>
+        <a href="#smb-streaming">SMB streaming</a>
+        <a href="/PigeonVRPlayer/support">Support</a>
+      </nav>
     </div>
   </header>
 
@@ -33,12 +37,12 @@
       sizes="(max-width: 44rem) 100vw, (max-width: 83rem) 92vw, 77rem" alt="" width="1672" height="941" fetchpriority="high">
     <img class="hero-mascot" src="/PigeonVRPlayer/assets/pigeon-mascot.webp" alt="" width="512" height="512">
     <div class="hero-content">
-      <p class="eyebrow">PigeonVR Player for Meta Quest</p>
-      <h1 id="hero-title">Movie night<br><span>on the moon.</span></h1>
-      <p class="hero-description">Watch your movies in VR. See how the upcoming Custom Theaters update lets you choose the room around the screen.</p>
+      <p class="eyebrow">Meta Quest · Early Access</p>
+      <h1 id="hero-title">Same film.<br><span>Your theater.</span></h1>
+      <p class="hero-description">Stream movies from your PC or NAS over SMB. Watch in a built-in cinema or import your own 3D room with Custom Theaters.</p>
       <div class="hero-actions">
         <a class="button" href="https://www.meta.com/experiences/pigeonvr-player/1457178164142179/">View on Meta Quest <span aria-hidden="true">↗</span></a>
-        <a class="preview-link" href="#custom-theaters">Preview the update <span aria-hidden="true">↓</span></a>
+        <a class="guide-link" href="#smb-streaming">Stream from PC <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <p class="hero-credit">Lunar theater · Concept artwork</p>
@@ -46,37 +50,45 @@
 
   <section class="feature wrap" id="custom-theaters" aria-labelledby="feature-title">
     <figure class="feature-art">
-      <img src="/PigeonVRPlayer/assets/alpine-theater.webp"
-        srcset="/PigeonVRPlayer/assets/alpine-theater-small.webp 720w, /PigeonVRPlayer/assets/alpine-theater.webp 1200w"
-        sizes="(max-width: 44rem) 92vw, (max-width: 83rem) 53vw, 44rem"
-        alt="A turquoise wave plays on an outdoor cinema screen beneath snowy peaks and the northern lights." width="1200" height="675" loading="lazy">
-      <figcaption>Alpine theater · Concept artwork</figcaption>
+      <img src="/PigeonVRPlayer/assets/midnight.webp" width="1280" height="720" loading="lazy"
+        alt="Midnight’s violet seats and glowing arches frame the movie screen under a starry ceiling.">
+      <figcaption>Midnight · 3D preview</figcaption>
     </figure>
     <div class="feature-copy">
-      <p class="eyebrow">Custom Theaters preview</p>
-      <h2 id="feature-title">Same movie.<br><span>Your theater.</span></h2>
-      <p>Picture that same wave breaking under the northern lights. With the upcoming update, you’ll be able to import a 3D room of your own and watch a film from inside it.</p>
-      <dl>
-        <dt>Bring a room</dt>
-        <dd>Save a self-contained .glb file of up to 50 MB on your headset.</dd>
-        <dt>Take your seat</dt>
-        <dd>Import the room in Custom theaters, then adjust seat height, screen distance and brightness.</dd>
-      </dl>
+      <p class="eyebrow">Custom Theaters</p>
+      <h2 id="feature-title">Bring your own<br><span>3D room.</span></h2>
+      <p>Start in a built-in cinema, then switch to a room you designed. PigeonVR remembers your seat height, screen distance and brightness in each theater.</p>
+      <p>Try Midnight, a free starter theater with glowing arches and a starry ceiling. Download the room to your Quest, then import it from Environments.</p>
+      <div class="feature-actions">
+        <a class="button button-outline" href="/PigeonVRPlayer/assets/midnight.glb" download>Download Midnight (.glb) <span aria-hidden="true">↓</span></a>
+        <a href="/PigeonVRPlayer/support#theaters">How to import a room</a>
+      </div>
     </div>
+  </section>
+
+  <section class="feature network wrap" id="smb-streaming" aria-labelledby="smb-title">
+    <div class="feature-copy">
+      <p class="eyebrow">SMB streaming</p>
+      <h2 id="smb-title">Keep the files<br><span>on your PC.</span></h2>
+      <p>Movie too big for your headset? Stream it directly from a shared folder on your computer or network storage (NAS). Save the space on your Quest for other downloads.</p>
+      <p>Connect your Quest to the same home network. In PigeonVR, open <strong>Network</strong>, select your SMB server and choose a movie.</p>
+      <a href="/PigeonVRPlayer/support#smb">Set up a shared folder <span aria-hidden="true">→</span></a>
+    </div>
+    <img class="network-art" src="/PigeonVRPlayer/assets/smb-streaming.svg" width="640" height="360" alt="A shared movie folder streams over the home network to a Quest headset." loading="lazy">
   </section>
 
   <section class="privacy-band wrap" aria-labelledby="help-title">
     <div>
-      <h2 id="help-title">Playback help</h2>
-      <p>Get help opening a video or reporting a playback issue.</p>
+      <h2 id="help-title">Ready for movie night?</h2>
+      <p>Play your own 2D, 3D, VR180 and VR360 videos on Meta Quest.</p>
     </div>
-    <a class="button button-outline" href="/PigeonVRPlayer/support">Visit support</a>
+    <a class="button" href="https://www.meta.com/experiences/pigeonvr-player/1457178164142179/">View on Meta Quest <span aria-hidden="true">↗</span></a>
   </section>
 </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p><strong>PigeonVR Player</strong><br>Rosetta Studios</p>
-      <nav aria-label="Footer"><a href="/PigeonVRPlayer/support">Support</a><a href="/PigeonVRPlayer/privacy">Privacy</a><a href="/PigeonVRPlayer/data-deletion">Data Deletion</a><a href="/PigeonVRPlayer/terms">Terms</a></nav>
+      <nav aria-label="Footer"><a href="/">Rosetta Studios</a><a href="/PigeonVRPlayer/support">Support</a><a href="/PigeonVRPlayer/privacy">Privacy</a><a href="/PigeonVRPlayer/data-deletion">Data Deletion</a><a href="/PigeonVRPlayer/terms">Terms</a></nav>
     </div>
   </footer>
 </body>

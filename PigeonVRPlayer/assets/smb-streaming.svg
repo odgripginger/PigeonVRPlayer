@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <title>Streaming from your PC or NAS to Quest</title>
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#493179"/><stop offset="1" stop-color="#1c1031"/></radialGradient>
+    <linearGradient id="shell" x2=".25" y2="1"><stop stop-color="#f1eaff"/><stop offset=".63" stop-color="#af9af1"/><stop offset="1" stop-color="#6a47af"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#733abc"/><stop offset="1" stop-color="#190d42"/></linearGradient>
+    <pattern id="stars" width="114" height="108" patternUnits="userSpaceOnUse">
+      <path d="M9 24h2m14 73h1m58-57h2M64 9h1m-8 67h1" stroke="#b6adff" stroke-linecap="round" opacity=".65"/>
+    </pattern>
+    <path id="visor" d="M-83-17Q-81-46-51-48Q0-52 51-48Q81-46 83-17L86 12Q86 44 52 45H31Q21 45 12 34Q0 22-12 34Q-21 45-31 45H-52Q-86 44-86 12Z"/>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <rect width="640" height="360" fill="url(#stars)"/>
+  <g stroke="#9664ee" opacity=".24">
+    <ellipse cx="320" cy="181" rx="362" ry="112" transform="rotate(-13 320 181)"/>
+    <ellipse cx="320" cy="181" rx="382" ry="119" transform="rotate(-13 320 181)"/>
+  </g>
+  <g transform="translate(135 160)" stroke-linejoin="round">
+    <path d="M-20 48h40l8 27H-28Z" fill="url(#shell)"/>
+    <rect x="-48" y="72" width="96" height="7" rx="3.5" fill="#bca8fc"/>
+    <rect x="-93" y="-65" width="186" height="121" rx="12" fill="url(#shell)"/>
+    <rect x="-86" y="-58" width="172" height="103" rx="7" fill="url(#glass)"/>
+    <path d="M-41-31h31l9 9h42v45h-82z" fill="#0eafae" stroke="#0eafae" stroke-width="7"/>
+    <path d="M-41-12h82v35h-82z" fill="#67ffe1" stroke="#67ffe1" stroke-width="7"/>
+    <path d="M-6-5V16L11 5Z" fill="#26164a"/>
+  </g>
+  <g stroke="#60ffe1" stroke-width="4" stroke-linecap="round">
+    <path d="M246 160h143" stroke-dasharray="1 12"/>
+    <path d="m381 152 9 8-9 8M297 116q23-21 46 0m-38 8q15-14 30 0m-22 8q7-6 14 0"/>
+  </g>
+  <g transform="translate(505 170)">
+    <path d="M-75 0v-33a75 40 0 0 1 150 0V0h-15v-32a60 26 0 0 0-120 0V0Z" fill="#896cd6"/>
+    <rect x="-12" y="-74" width="24" height="40" rx="4" fill="#c8bafa"/>
+    <use href="#visor" y="9" fill="#422484" stroke="#6440ae" stroke-width="6"/>
+    <use href="#visor" fill="url(#shell)" stroke="#d3bcff" stroke-width="2"/>
+    <g fill="#23133d" stroke="#f5ebff" stroke-width="1.4">
+      <rect x="-57" y="-22" width="16" height="46" rx="8"/>
+      <rect x="-8" y="-22" width="16" height="46" rx="8"/>
+      <rect x="41" y="-22" width="16" height="46" rx="8"/>
+    </g>
+    <g fill="#78f4ec"><circle cx="-49" cy="-12" r="4"/><circle cx="49" cy="-12" r="4"/><circle cy="12" r="4"/></g>
+  </g>
+  <g text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#efe9ff">
+    <text x="135" y="286">PC or NAS</text><text x="320" y="199" fill="#60ffe1">SMB</text><text x="505" y="286">Meta Quest</text>
+  </g>
+</svg>

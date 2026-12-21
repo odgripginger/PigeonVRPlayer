@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find help with PigeonVR Player and prepare a playback issue report.">
+  <meta name="description" content="Set up SMB streaming from a PC or NAS, import Custom Theaters and troubleshoot playback on Meta Quest.">
   <meta name="theme-color" content="#100d17">
   <title>Support | PigeonVR Player</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer/support">
@@ -23,12 +23,14 @@
   <header class="resource-heading">
     <p class="eyebrow">PigeonVR Player</p>
     <h1>Support</h1>
-    <p>Find help with PigeonVR Player and prepare a playback issue report.</p>
+    <p>Set up SMB streaming from a PC or NAS, import Custom Theaters and troubleshoot playback on Meta Quest.</p>
   </header>
   <div class="resource-layout">
     <nav class="outline" aria-label="On this page">
       <p>On this page</p>
       <ul>
+      <li><a href="#smb">Set up SMB streaming</a></li>
+      <li><a href="#theaters">Import a custom theater</a></li>
       <li><a href="#playback">Playback troubleshooting</a></li>
       <li><a href="#compatibility">Compatibility and availability</a></li>
       <li><a href="#report">Reporting an issue</a></li>
@@ -38,6 +40,27 @@
     <article class="resource-content">
 
 
+<section id="smb">
+  <h2>Set up SMB streaming</h2>
+  <p>SMB lets your Quest read a shared folder on a computer or network storage device (NAS). Keep the device awake while you watch.</p>
+  <ol>
+    <li><strong>Share your movie folder.</strong> On Windows 11, right-click the folder in File Explorer, then choose <strong>Show more options → Give access to → Specific people</strong>. Give your viewing account read access. See <a href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/file-sharing-over-a-network-in-windows">Microsoft’s file sharing guide</a>. On a NAS, enable SMB and give the account permission to read the folder.</li>
+    <li><strong>Find your server.</strong> Connect your Quest to the same private home network as your computer or NAS. In PigeonVR, choose <strong>Open file → Network</strong>. Select the SMB server and sign in with the account that has access to the folder.</li>
+    <li><strong>Play a movie.</strong> Open the shared folder and select a video. You can change theaters from <strong>Environments</strong> during playback.</li>
+  </ol>
+  <h3>Server missing?</h3>
+  <p>Choose <strong>Rescan</strong>. If it still doesn’t appear, select <strong>Add manually → SMB</strong>. Enter your computer’s local IP address or hostname, the share name and your sign-in details. Choose <strong>Connect &amp; save</strong> on your own headset. Check that neither device is on isolated guest Wi-Fi.</p>
+</section>
+<section id="theaters">
+  <h2>Import a custom theater</h2>
+  <ol>
+    <li>Save a self-contained binary glTF 2.0 file (.glb) on your Quest. Try <a href="/PigeonVRPlayer/assets/midnight.glb" download>Midnight, our starter theater</a>. If you download it on a computer, transfer the file to your headset first.</li>
+    <li>Open <strong>Environments → Custom theaters → Import .glb</strong> in PigeonVR and select the file.</li>
+    <li>In <strong>My theaters</strong>, select the room and choose <strong>Load theater</strong>. Use <strong>Adjust</strong> to set seat height, screen distance and brightness.</li>
+  </ol>
+  <h3>Room won’t load?</h3>
+  <p>Switch to a built-in environment and try the starter file. If that works, re-export your model with textures and buffers embedded. If the screen faces the wrong way, check that the seats face +Z with Y up. For layout guidance, <strong>Create with AI</strong> provides a design prompt for an external tool.</p>
+</section>
 <section id="playback">
   <h2>Playback troubleshooting</h2>
   <ol>
