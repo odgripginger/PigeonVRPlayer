@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Information about app data and deleting support correspondence.">
+  <meta name="description" content="Remove PigeonVR Player history, folders, saved logins, theaters and screenshots on Quest, or request deletion of your data from Rosetta Studios.">
   <meta name="theme-color" content="#100d17">
   <title>Data Deletion | PigeonVR Player</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer/data-deletion">
@@ -23,39 +23,74 @@
   <header class="resource-heading">
     <p class="eyebrow">PigeonVR Player</p>
     <h1>Data Deletion</h1>
-    <p>Information about app data and deleting support correspondence.</p>
+    <p>Remove individual items on your Quest, <a href="#reset">clear all local app data</a> or <a href="#request">send Rosetta Studios a deletion request</a>.</p>
   </header>
   <div class="resource-layout">
     <nav class="outline" aria-label="On this page">
       <p>On this page</p>
       <ul>
-      <li><a href="#app-data">App data</a></li>
-      <li><a href="#request">Support correspondence</a></li>
-      <li><a href="#processing">After you submit</a></li>
-      <li><a href="#meta-data">Data held by Meta</a></li>
+        <li><a href="#app-data">History and folders</a></li>
+        <li><a href="#network">Servers and IPTV</a></li>
+        <li><a href="#theaters">Theaters and subtitles</a></li>
+        <li><a href="#reset">Reset the app</a></li>
+        <li><a href="#screenshots">Screenshots and original files</a></li>
+        <li><a href="#request">Contact Rosetta Studios</a></li>
+        <li><a href="#processing">After a request</a></li>
+        <li><a href="#meta-data">Meta and other providers</a></li>
       </ul>
     </nav>
     <article class="resource-content">
-
-
-<section id="app-data">
-  <h2>App data</h2>
-  <p>PigeonVR Player does not collect or store user data. Rosetta Studios holds no app data to delete.</p>
-</section>
-<section id="request">
-  <h2>Support correspondence</h2>
-  <p>If you have contacted Rosetta Studios about PigeonVR Player, reply through the same channel to request deletion of your correspondence. Requests are free and can be made from any region.</p>
-  <p>Identify the correspondence you want deleted. Leave out passwords, payment details, and private videos.</p>
-</section>
-<section id="processing">
-  <h2>After you submit a request</h2>
-  <p>Rosetta Studios may ask for information needed to verify that the data belongs to you. If the studio must keep some information to meet a legal obligation, it will explain the reason where it can.</p>
-</section>
-<section id="meta-data">
-  <h2>Data held by Meta</h2>
-  <p>For personal data held by Meta in connection with your Meta account, use Meta’s privacy tools. For details about PigeonVR Player, see the <a href="/PigeonVRPlayer/privacy">Privacy Policy</a>.</p>
-</section>
-
+      <p class="effective">Effective <time datetime="2026-12-26">December 26, 2026</time></p>
+      <section id="app-data">
+        <h2>Remove history or folder access</h2>
+        <p>These steps remove entries from PigeonVR on the headset you’re using. Repeat them on any other headset or profile where you used the app.</p>
+        <ol>
+          <li><strong>Watch history.</strong> Open <strong>Open file → Recently played</strong> and use the remove button beside each title you want to forget. You can also remove unfinished titles from <strong>Continue watching</strong>. This removes the saved progress for that entry. Playing the movie again can create a new entry.</li>
+          <li><strong>Local folders.</strong> In <strong>Open file</strong>, use the remove button next to the folder in the sidebar. For theater folders, open <strong>Environments → Custom theaters → Import .glb</strong> and remove the folder there too.</li>
+          <li><strong>Read access.</strong> A folder can stay accessible while another saved folder entry or movie in your history still uses it. Remove those entries too. To clear remaining settings such as per-movie layout and subtitle timing, <a href="#reset">reset the app</a>.</li>
+        </ol>
+        <p>Your original videos, subtitle files and folders stay where you stored them.</p>
+      </section>
+      <section id="network">
+        <h2>Remove saved servers and playlists</h2>
+        <p><strong>SMB and WebDAV.</strong> Go to <strong>Open file → Network → Saved</strong>. Use the remove button next to each connection to delete that saved entry and its stored password. Check for other entries for the same server and remove related titles from Recently played. A nearby server can still appear through automatic discovery.</p>
+        <p><strong>IPTV, if available.</strong> In <strong>Open file → IPTV → Favorites</strong>, clear the star beside each channel you want to remove. Return to IPTV and choose Delete beside the playlist to remove its saved entry and cached channels. Favorites are stored separately. Deleting a playlist leaves its favorites in place.</p>
+        <p>Removing a connection or playlist leaves the server, provider account and any original playlist file unchanged.</p>
+      </section>
+      <section id="theaters">
+        <h2>Remove theaters and downloaded captions</h2>
+        <p><strong>Custom theaters.</strong> Open <strong>Environments → Custom theaters → My theaters</strong>, select a room and confirm <strong>Delete</strong>. This removes the app’s copy and associated cached files. Delete the original GLB separately if you no longer need it. For preloaded rooms, supported builds remember which rooms you removed.</p>
+        <p><strong>Online subtitles.</strong> Select <strong>Subtitles → Movie track</strong> or <strong>Off</strong> to stop automatic lookups. If signed in, choose <strong>Subtitles → Settings → Sign out</strong> to clear your OpenSubtitles session token. Signing out leaves cached captions on the headset. Use the <a href="#reset">app reset steps</a> to clear them.</p>
+      </section>
+      <section id="reset">
+        <h2>Clear all local app data</h2>
+        <p><strong>Before you reset</strong>, keep a separate copy of any imported theater you want to use again. A reset removes local history, saved connections, settings, imported room copies, cached subtitles, in-app web storage and other private app files.</p>
+        <ol>
+          <li>Close PigeonVR Player. If your headset offers a control to clear or delete the app’s data under <strong>Settings → Storage</strong>, select it for PigeonVR Player. Clearing only the cache leaves saved settings and history in place.</li>
+          <li>If that control isn’t available, open the Quest <strong>App library</strong>, press and hold <strong>PigeonVR Player</strong>, then choose <strong>Remove from library → Uninstall</strong>. Hiding the app leaves its data on the headset. See <a href="https://www.meta.com/help/quest/3653826711413616/">Meta’s app management instructions</a>.</li>
+          <li>Before reinstalling, check <a href="https://www.meta.com/help/quest/399621398228171/">Meta’s cloud backup controls</a>. If a PigeonVR backup is listed and you want to prevent restoration, delete that backup too.</li>
+        </ol>
+      </section>
+      <section id="screenshots">
+        <h2>Delete screenshots and original files separately</h2>
+        <p>Uninstalling PigeonVR leaves screenshots in shared storage. Open the headset’s file manager, browse to <strong>Pictures/PigeonVR</strong> and delete the PNG images you choose. Check any copies you synced, shared or backed up elsewhere.</p>
+        <p>To remove original movies, subtitles, playlists or theater files, delete them from their original location on your headset, computer or network drive. If you copied private information, clear it from your clipboard and any clipboard history separately.</p>
+      </section>
+      <section id="request">
+        <h2>Request deletion from Rosetta Studios</h2>
+        <p>Anyone in any region can request deletion of personal data we hold, including support correspondence, free of charge. We can’t remotely clear files or history on your headset.</p>
+        <p>To make a request, reply to your support conversation or use the developer contact on the <a href="https://www.meta.com/experiences/pigeonvr-player/1457178164142179/">PigeonVR Player store listing</a>. Include the approximate date, the contact address you used and what you want removed. Please don’t include passwords, payment details, private media or streaming links.</p>
+        <p>For example, you can write “Please delete my PigeonVR Player support messages and attachments from December 2026 sent from this address.”</p>
+      </section>
+      <section id="processing">
+        <h2>What happens after a request</h2>
+        <p>We may ask for information to verify that the records belong to you. If a legal obligation requires us to keep a record, we’ll explain the reason where we can.</p>
+      </section>
+      <section id="meta-data">
+        <h2>Data held by Meta and other providers</h2>
+        <p>Use <a href="https://www.meta.com/legal/privacy-policy/">Meta’s privacy controls</a> for your Quest account and Meta services. For YouTube activity, use <a href="https://myactivity.google.com/product/youtube">Google’s YouTube history controls</a>.</p>
+        <p>For records held by a streaming or subtitle provider, an AI service, Discord or a server you use, contact that provider or use its account controls. Removing local data doesn’t delete those records. Our <a href="/PigeonVRPlayer/privacy">Privacy Policy</a> explains what each feature uses.</p>
+      </section>
     </article>
   </div>
 </main>

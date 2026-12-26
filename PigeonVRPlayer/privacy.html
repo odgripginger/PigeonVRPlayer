@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Rosetta Studios handles personal data in connection with PigeonVR Player.">
+  <meta name="description" content="How PigeonVR Player handles watch history, files, AI 2D to 3D, network connections and online services, and how to delete your data.">
   <meta name="theme-color" content="#100d17">
   <title>Privacy | PigeonVR Player</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer/privacy">
@@ -23,39 +23,71 @@
   <header class="resource-heading">
     <p class="eyebrow">PigeonVR Player</p>
     <h1>Privacy Policy</h1>
-    <p>How Rosetta Studios handles personal data in connection with PigeonVR Player.</p>
+    <p>PigeonVR saves playback history and preferences on your Quest. Learn what stays on the headset, when the app contacts other services and <a href="/PigeonVRPlayer/data-deletion">how to delete your data</a>.</p>
   </header>
   <div class="resource-layout">
     <nav class="outline" aria-label="On this page">
       <p>On this page</p>
       <ul>
-      <li><a href="#scope">Policy scope</a></li>
-      <li><a href="#app-data">App data</a></li>
-      <li><a href="#website-support">Website and support data</a></li>
-      <li><a href="#requests">Privacy and deletion requests</a></li>
+        <li><a href="#scope">Who this covers</a></li>
+        <li><a href="#app-data">Playback and tracking</a></li>
+        <li><a href="#saved">What the headset saves</a></li>
+        <li><a href="#network">Network and streaming</a></li>
+        <li><a href="#subtitles">Online subtitles</a></li>
+        <li><a href="#external">YouTube, Meta and other services</a></li>
+        <li><a href="#website-support">Website and support</a></li>
+        <li><a href="#requests">Retention and deletion</a></li>
       </ul>
     </nav>
     <article class="resource-content">
-      <p class="effective">Effective November 27, 2026</p>
-
-<section id="scope">
-  <h2>Who and what this policy covers</h2>
-  <p>Rosetta Studios develops PigeonVR Player, a VR video player intended for distribution through the Meta Horizon Store. This policy addresses the PigeonVR Player app, this website, and communications about the app. Meta’s own privacy terms apply to its handling of data through its platform services.</p>
-</section>
-<section id="app-data">
-  <h2>Data handled by the app</h2>
-  <p>PigeonVR Player does not collect, store, share, or transmit user data. The app processes video as needed for playback on your headset and does not upload your videos or retain your playback history.</p>
-</section>
-<section id="website-support">
-  <h2>Website and support data</h2>
-  <p>This website uses static pages and includes no forms, advertising scripts, or analytics scripts. A hosting provider may process request information such as IP addresses and page requests to serve and secure the site.</p>
-  <p>If you contact the studio for help, your message may include your email address, device or app version, and any details you choose to share. The studio uses that information to respond and investigate the issue.</p>
-</section>
-<section id="requests">
-  <h2>Privacy and deletion requests</h2>
-  <p>PigeonVR Player does not collect or store user data, so there is no app data for Rosetta Studios to delete. See <a href="/PigeonVRPlayer/data-deletion">Data Deletion</a> for separately held data, such as support correspondence.</p>
-</section>
-
+      <p class="effective">Effective <time datetime="2026-12-26">December 26, 2026</time></p>
+      <section id="scope">
+        <h2>Who this policy covers</h2>
+        <p>Rosetta Studios develops PigeonVR Player for Meta Quest. This policy covers the player, this website and messages you send us. Some features, including IPTV and stream history, depend on your version.</p>
+        <p>You can play local files without a Rosetta Studios account. We don’t receive a copy of your video library, watch history or saved network passwords through the app.</p>
+      </section>
+      <section id="app-data">
+        <h2>What happens during playback</h2>
+        <p>PigeonVR reads the media and subtitles you select. It uses the headset’s position and orientation, controller input and, when enabled, hand tracking to place the screen, respond to gestures and adjust spatial sound. Passthrough lets you see your surroundings. PigeonVR doesn’t record your room or save a history of your movements.</p>
+        <p><strong>AI 2D to 3D</strong> estimates depth from video frames on your headset. It doesn’t send those frames to an AI service or change the original file. The separate <a href="#external">Create with AI</a> feature opens an external service for theater design.</p>
+      </section>
+      <section id="saved">
+        <h2>What the headset saves</h2>
+        <p><strong>History and file access.</strong> Continue watching and Recently played use titles, playback positions, completion status, viewing order and file or network locations. The app can keep read access to selected files and folders. If your version supports stream resume, the saved address can include access tokens from the original link.</p>
+        <p><strong>Preferences and theaters.</strong> The app saves settings such as volume, screen placement, viewing layout, subtitle preferences and dismissed tips. It keeps a copy of each imported theater, its adjustments and cached files used to display it. It can also cache downloaded captions and AI model data.</p>
+        <p><strong>Screenshots.</strong> When you select the camera, PigeonVR saves a PNG in the shared <strong>Pictures/PigeonVR</strong> folder. The image can include the movie, subtitles and theater. It excludes the passthrough view. Other apps with access to your photos may see it.</p>
+        <p><strong>Diagnostics and ratings.</strong> Playback errors and performance details can appear in device logs. Builds with rating prompts save launch counts, active days, viewing time, milestones, recent error status and prompt choices locally to decide when to ask for a review.</p>
+      </section>
+      <section id="network">
+        <h2>Network folders and streams</h2>
+        <p>Opening <strong>Network</strong> starts a search for SMB and DLNA servers on your local network. Nearby devices may receive discovery requests and see your headset’s local network address.</p>
+        <p>When you connect to a server, it receives requests for folders, media or subtitles and any required authentication. Saved SMB and WebDAV connections include the server, folder, label, username and domain where applicable. The player encrypts saved passwords using Android Keystore. Some local services use unencrypted HTTP, so use them only on a network you trust.</p>
+        <p>When you open a link or another app such as Stremio hands off a video, PigeonVR can receive the title, address and media type. Streaming and playlist providers receive your network address and requests for the content you play. A link can contain account or access details.</p>
+        <p><strong>IPTV.</strong> Supported versions keep playlist details, channel lists, channel addresses and favorites on the headset. The app encrypts saved playlist links and favorite links separately. Cached channel lists can still contain full stream addresses.</p>
+      </section>
+      <section id="subtitles">
+        <h2>Online subtitle services</h2>
+        <p><strong>Auto subtitles</strong> is off by default. If you turn it on, PigeonVR checks available tracks, matching shared files and cached captions before searching online. You can also start a search manually. Opening the language list can request available languages from OpenSubtitles.</p>
+        <p>OpenSubtitles can receive the requested language, a title or IMDb ID, year, season and episode, and a file fingerprint used for matching. Searches can use a title derived from the filename. If needed, PigeonVR can send the title, language and episode details to Subvault for shows or Wikimedia Commons for films. Only OpenSubtitles receives the fingerprint. These requests can also reveal your IP address and app version. The player doesn’t upload the movie to find captions.</p>
+        <p>If you sign in, the app sends your username and password to OpenSubtitles and keeps the returned token in memory for the session. It doesn’t save your OpenSubtitles password. Choose <strong>Movie track</strong> or <strong>Off</strong> to stop automatic searches.</p>
+      </section>
+      <section id="external">
+        <h2>YouTube, Meta and other services</h2>
+        <p><strong>YouTube.</strong> Opening a YouTube link loads the embedded player through YouTube API Services. Google receives the video ID, network and device information and playback activity. The embedded player can use cookies and local web storage. PigeonVR uses the video title, duration, position and playback status to update the remote. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+        <p><strong>Meta.</strong> Quest provides platform services such as tracking and the store. When a rating prompt appears, supported versions connect to Meta’s review service. If you choose to rate the app, Meta handles your submission. See <a href="https://www.meta.com/legal/privacy-policy/">Meta’s privacy policy for Quest</a>.</p>
+        <p><strong>Clipboard and external links.</strong> Paste reads a link from your clipboard. You can copy a theater error or design prompt to it. Choosing an AI service copies the standard theater prompt. The ChatGPT and Claude links include the prompt in the address. For Gemini, you can paste it yourself. These services and the Discord community open outside the player and handle what you share under their own policies.</p>
+      </section>
+      <section id="website-support">
+        <h2>Website visits and support messages</h2>
+        <p>Netlify hosts this site and can process your IP address, requested pages and browser information to deliver and protect the site. We don’t add advertising or analytics scripts. When you play the trailer, your browser requests the video directly from Meta’s media servers.</p>
+        <p>If you contact us, we use your contact details, message, attachments and any device or app information you provide to respond and investigate the issue. Please leave out passwords, private videos and links containing access tokens.</p>
+      </section>
+      <section id="requests">
+        <h2>How long data stays and how to delete it</h2>
+        <p>Saved items and preferences generally stay on your headset until you remove them, clear the app’s storage or uninstall it. Temporary files may be cleared sooner. Screenshots and original files are separate. Follow the <a href="/PigeonVRPlayer/data-deletion">data deletion instructions</a> to remove individual items or reset the player.</p>
+        <p>Anyone in any region can request deletion of personal data held by Rosetta Studios free of charge. For privacy questions or deletion, reply to your support conversation or use the developer contact on the <a href="https://www.meta.com/experiences/pigeonvr-player/1457178164142179/">PigeonVR Player store listing</a>. Say which data you want deleted and give enough detail to find it, such as the date of a support message.</p>
+        <p>We may ask you to verify the request. If a legal obligation requires us to keep a record, we’ll explain why where we can. We can’t remotely erase your headset or records held independently by other providers.</p>
+      </section>
     </article>
   </div>
 </main>
