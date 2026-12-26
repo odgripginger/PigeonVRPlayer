@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Stream movies from a shared PC or NAS folder over SMB. Import 3D rooms with Custom Theaters and watch 2D, 3D, VR180 and VR360 video on Meta Quest.">
+  <meta name="description" content="Watch 2D movies in 3D with real-time AI on Meta Quest. Explore native 3D, VR180, VR360, network streaming, spatial audio and Custom Theaters in PigeonVR Player.">
   <meta name="theme-color" content="#100d17">
-  <title>PigeonVR Player for Meta Quest | Custom Theaters &amp; SMB Streaming</title>
+  <title>PigeonVR Player for Meta Quest | AI 2D to 3D &amp; VR Video</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PigeonVR Player · Same film. Your theater.">
-  <meta property="og:description" content="Stream from your PC or NAS over SMB and watch your movies in a 3D theater you choose on Meta Quest.">
+  <meta property="og:title" content="PigeonVR Player · Same film. New depth.">
+  <meta property="og:description" content="Turn 2D movies into 3D on your headset, stream from your PC and bring your own theater to Meta Quest.">
   <meta property="og:url" content="https://rosettaindia.com/PigeonVRPlayer">
   <meta property="og:image" content="https://rosettaindia.com/PigeonVRPlayer/assets/custom-theaters-share.jpg">
   <meta property="og:image:alt" content="PigeonVR’s sunglass-wearing pigeon beside an illustrated lunar cinema.">
@@ -23,8 +23,10 @@
     <div class="wrap header-inner">
       <a class="brand" href="/PigeonVRPlayer" aria-current="page"><img class="brand-mark" src="/PigeonVRPlayer/assets/pigeon-player-icon.png" alt="" width="36" height="36"><span>PigeonVR Player</span></a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="#custom-theaters">Custom Theaters</a>
-        <a href="#smb-streaming">SMB streaming</a>
+        <a href="#ai-2d-to-3d">AI 2D to 3D</a>
+        <a href="#features">Features</a>
+        <a href="#custom-theaters">Theaters</a>
+        <a href="#smb-streaming">Streaming</a>
         <a href="/PigeonVRPlayer/support">Support</a>
       </nav>
     </div>
@@ -38,14 +40,90 @@
     <img class="hero-mascot" src="/PigeonVRPlayer/assets/pigeon-mascot.webp" alt="" width="512" height="512">
     <div class="hero-content">
       <p class="eyebrow">Meta Quest · Early Access</p>
-      <h1 id="hero-title">Same film.<br><span>Your theater.</span></h1>
-      <p class="hero-description">Stream movies from your PC or NAS over SMB. Watch in a built-in cinema or import your own 3D room with Custom Theaters.</p>
+      <h1 id="hero-title">Same film.<br><span>New depth.</span></h1>
+      <p class="hero-description">Watch your 2D movies in 3D with real-time AI on Meta Quest. Play native 3D and VR video, stream from your PC or settle into a theater you designed.</p>
       <div class="hero-actions">
         <a class="button" href="https://www.meta.com/experiences/pigeonvr-player/1457178164142179/">View on Meta Quest <span aria-hidden="true">↗</span></a>
-        <a class="guide-link" href="#smb-streaming">Stream from PC <span aria-hidden="true">↓</span></a>
+        <a class="guide-link" href="#features">Explore features <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <p class="hero-credit">Lunar theater · Concept artwork</p>
+  </section>
+
+  <section class="feature network wrap" id="ai-2d-to-3d" aria-labelledby="depth-title">
+    <div class="feature-copy">
+      <p class="eyebrow">Experimental · On your headset</p>
+      <h2 id="depth-title">AI 2D to 3D</h2>
+      <p>Start a 2D movie in Cinema and switch on 3D as you watch. PigeonVR estimates depth in each scene and creates a slightly different view for each eye. Your original file stays untouched.</p>
+      <p>Try it with an unprotected 2D movie on your Quest or a compatible stream. Switch back to 2D at any time without losing your place.</p>
+      <div class="feature-actions">
+        <a href="/PigeonVRPlayer/support#ai-2d-to-3d">How to turn on AI 3D <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="depth-demo">
+      <div class="depth-switch" role="group" aria-label="Illustrated views of the same scene">
+        <label><input type="radio" name="view" value="source" checked>2D source</label>
+        <label><input type="radio" name="view" value="left">Left eye</label>
+        <label><input type="radio" name="view" value="right">Right eye</label>
+        <div class="depth-frame">
+          <img class="depth-back" src="/PigeonVRPlayer/assets/alpine-theater-small.webp" width="720" height="405" alt="An outdoor cinema in the mountains." loading="lazy">
+          <img class="depth-front" src="/PigeonVRPlayer/assets/pigeon-mascot.webp" width="512" height="512" alt="The pigeon in front shifts against the mountains between eye views." loading="lazy">
+        </div>
+      </div>
+      <figcaption>Depth illustration · Switch eyes to see the pigeon shift against the mountains.</figcaption>
+    </figure>
+  </section>
+
+  <section class="catalog wrap" id="features" aria-labelledby="catalog-title">
+    <div>
+      <p class="eyebrow">PigeonVR Player</p>
+      <h2 id="catalog-title">All features</h2>
+      <p>Explore what you can play and how to set up your screen, sound and surroundings.</p>
+      <a href="/PigeonVRPlayer/support">Open the player guide <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="chapters">
+      <details open>
+        <summary>Files, streams &amp; watch history</summary>
+        <p>Open a single video or save a folder on your Quest. Browse SMB, WebDAV and DLNA servers, paste a direct video or HLS link, or open a supported YouTube link in the embedded player.</p>
+        <p>Send a movie from Stremio or another Android app. Pick up an unfinished local movie in <strong>Continue watching</strong> or replay a favorite from <strong>Recently played</strong>.</p>
+        <a href="/PigeonVRPlayer/support#sources">Choose a video source →</a>
+      </details>
+      <details>
+        <summary>AI conversion, native 3D &amp; Blu-ray</summary>
+        <p>Use <a href="#ai-2d-to-3d">AI 2D to 3D</a> for standard movies. For films already shot in stereo, use automatic detection or choose side-by-side (SBS), over-under or alternating frames. Adjust half or full resolution packing if the picture looks squeezed.</p>
+        <p>Play compatible MV-HEVC spatial videos, frame-sequential H.264 and MVC movies. Browse titles and chapters in supported unencrypted Blu-ray ISOs and BDMV folders.</p>
+        <a href="/PigeonVRPlayer/support#formats">Set up 3D playback →</a>
+      </details>
+      <details>
+        <summary>VR180, VR360 &amp; Passthrough Video</summary>
+        <p>Look around a VR180 or VR360 scene. Choose Fisheye 180°, Cube 3×2 or EAC for camera and cubemap footage. Presets combine projection and eye layout in a single step.</p>
+        <p>With Passthrough Video, mask a green, blue or gray backdrop to see the subject in your own room. Fine-tune the range to keep edges visible.</p>
+        <a href="/PigeonVRPlayer/support#formats">Match the view to your footage →</a>
+      </details>
+      <details>
+        <summary>Theaters, lighting &amp; screen controls</summary>
+        <p>Pick one of nine rows in Theater, watch under the stars at Starlit Ridge, go dark in Void or see your room in Passthrough. House lights dim as the remote fades, and ambient lighting carries colors beyond the screen.</p>
+        <p>Move and resize floating screens, adjust the curve, zoom, crop or change the aspect ratio. Import animated rooms with <a href="#custom-theaters">Custom Theaters</a> and save your seat and screen position in each one.</p>
+        <a href="/PigeonVRPlayer/support#screen">Arrange your screen →</a>
+      </details>
+      <details>
+        <summary>Spatial audio &amp; subtitles</summary>
+        <p>Switch languages or commentary tracks mid-film. Head-tracked cinema keeps compatible surround sound anchored as you turn. PigeonVR also supports AmbiX spatial audio and a DTS core decoder.</p>
+        <p>Use embedded text captions, open SRT or WebVTT files, or search for subtitles in your language. Adjust timing if dialogue and text drift apart.</p>
+        <a href="/PigeonVRPlayer/support#audio">Set up sound and captions →</a>
+      </details>
+      <details>
+        <summary>Hands, controllers &amp; screenshots</summary>
+        <p>Follow Quick start with your hands or Touch controllers. Move the remote, recenter your view, scrub the timeline, skip five seconds or adjust the volume. Replay the animated tips in Help.</p>
+        <p>Throw a tomato or egg to hear the crowd react, pop confetti for applause or turn off Emotes for a quiet screening. Capture your view as a 1080p screenshot with the remote hidden.</p>
+        <a href="/PigeonVRPlayer/support#controls">Learn the controls →</a>
+      </details>
+      <details>
+        <summary>In testing · IPTV and more</summary>
+        <p>Newer test builds add live IPTV playlists and favorite channels, resume for compatible Stremio streams, caption styling and positioning, and a one-tap 3D switch. Some builds include a pack of five extra theaters.</p>
+        <a href="/PigeonVRPlayer/support#preview">Check test build features →</a>
+      </details>
+    </div>
   </section>
 
   <section class="feature wrap" id="custom-theaters" aria-labelledby="feature-title">
@@ -57,7 +135,7 @@
     <div class="feature-copy">
       <p class="eyebrow">Custom Theaters</p>
       <h2 id="feature-title">Bring your own<br><span>3D room.</span></h2>
-      <p>Start in a built-in cinema, then switch to a room you designed. PigeonVR remembers your seat height, screen distance and brightness in each theater.</p>
+      <p>Import a room you built or use the Create with AI prompt in an external design tool. Set your seat height, screen distance and brightness, then anchor the screen. PigeonVR remembers your choices for each room.</p>
       <p>Try Midnight, a free starter theater with glowing arches and a starry ceiling. Download the room to your Quest, then import it from Environments.</p>
       <div class="feature-actions">
         <a class="button button-outline" href="/PigeonVRPlayer/assets/midnight.glb" download>Download Midnight (.glb) <span aria-hidden="true">↓</span></a>

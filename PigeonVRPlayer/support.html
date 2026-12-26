@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Set up SMB streaming from a PC or NAS, import Custom Theaters and troubleshoot playback on Meta Quest.">
+  <meta name="description" content="Learn how to turn on AI 2D to 3D, open videos, set up streaming and adjust your cinema, audio and subtitles on Meta Quest.">
   <meta name="theme-color" content="#100d17">
   <title>Support | PigeonVR Player</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer/support">
@@ -23,14 +23,21 @@
   <header class="resource-heading">
     <p class="eyebrow">PigeonVR Player</p>
     <h1>Support</h1>
-    <p>Set up SMB streaming from a PC or NAS, import Custom Theaters and troubleshoot playback on Meta Quest.</p>
+    <p>Learn how to turn on AI 2D to 3D, open videos, set up streaming and adjust your cinema, audio and subtitles on Meta Quest.</p>
   </header>
   <div class="resource-layout">
     <nav class="outline" aria-label="On this page">
       <p>On this page</p>
       <ul>
+      <li><a href="#ai-2d-to-3d">AI 2D to 3D</a></li>
+      <li><a href="#sources">Files, links and history</a></li>
       <li><a href="#smb">Set up SMB streaming</a></li>
+      <li><a href="#formats">3D, Blu-ray and VR video</a></li>
+      <li><a href="#screen">Screen and lighting</a></li>
       <li><a href="#theaters">Import a custom theater</a></li>
+      <li><a href="#audio">Audio and subtitles</a></li>
+      <li><a href="#controls">Controls and screenshots</a></li>
+      <li><a href="#preview">Test build features</a></li>
       <li><a href="#playback">Playback troubleshooting</a></li>
       <li><a href="#compatibility">Compatibility and availability</a></li>
       <li><a href="#report">Reporting an issue</a></li>
@@ -39,7 +46,29 @@
     </nav>
     <article class="resource-content">
 
-
+<section id="ai-2d-to-3d">
+  <h2>Turn on AI 2D to 3D</h2>
+  <p>This experimental feature estimates depth on your Quest while the video plays. It creates a view for each eye without exporting a new movie.</p>
+  <ol>
+    <li>Start an unprotected 2D movie. For version 1.0.1, use standard dynamic range (SDR) video. Try a local file, a compatible stream, a network share or an unencrypted 2D Blu-ray title.</li>
+    <li>Choose <strong>Cinema</strong> under <strong>View → Projection</strong>. In version 1.0.1, open the <strong>2D → 3D</strong> tab in View. Start with <strong>Subtle</strong> or choose <strong>Standard</strong> for more depth.</li>
+    <li>Choose <strong>Off</strong> to return to 2D. In this version, the effect resets when you open another movie. If your remote has a <strong>⚡3D</strong> button, see the <a href="#preview">newer controls</a>.</li>
+  </ol>
+  <h3>Why is conversion unavailable?</h3>
+  <p>Check that playback has started and the eye layout is 2D. Native stereo, immersive projections, protected content and embedded YouTube videos are excluded. Curved screens and Passthrough Video work in Cinema.</p>
+  <h3>Why does the picture change?</h3>
+  <p>Auto adjusts resolution to keep playback smooth. A compatible 4K source can target up to 3840 × 2160 per eye. The player may lower the resolution or return to 2D under sustained load. Fast motion, fine edges and captions baked into the picture can cause artifacts.</p>
+</section>
+<section id="sources">
+  <h2>Open files, links and recent movies</h2>
+  <p>In <strong>Open file</strong>, use <strong>Choose folder</strong> to keep a folder in the sidebar or <strong>Open a single file</strong> to browse once. Common containers include MKV, MP4, MOV and WebM. Playback depends on the video and audio codecs inside.</p>
+  <p>Choose <strong>Open URL</strong> and paste a direct HTTPS video, an HLS playlist (.m3u8) or a YouTube video link. For HLS links without a file extension, try <strong>Force HLS</strong>. YouTube uses its own embedded player. If embedding is blocked, choose <strong>Open in browser</strong>.</p>
+  <p>In a file manager or compatible Android app such as Stremio, choose PigeonVR Player as the external player. Use a playable media link for handoff. A general webpage won’t work.</p>
+  <h3>Resume or start over</h3>
+  <p>Choose <strong>Resume</strong> on the launcher or open <strong>Continue watching</strong> for unfinished movies. Local files can reopen at your saved position with the previous viewing layout. <strong>Recently played</strong> also lists finished movies for replay. Use the remove button beside a title to forget its progress.</p>
+  <h3>Other network servers</h3>
+  <p>Under <strong>Open file → Network</strong>, choose a nearby DLNA media server to browse its library. For WebDAV, select <strong>Add manually → WebDAV</strong> and enter the server address, folder and sign-in details. Saved shares appear under <strong>Saved</strong>.</p>
+</section>
 <section id="smb">
   <h2>Set up SMB streaming</h2>
   <p>SMB lets your Quest read a shared folder on a computer or network storage device (NAS). Keep the device awake while you watch.</p>
@@ -51,15 +80,65 @@
   <h3>Server missing?</h3>
   <p>Choose <strong>Rescan</strong>. If it still doesn’t appear, select <strong>Add manually → SMB</strong>. Enter your computer’s local IP address or hostname, the share name and your sign-in details. Choose <strong>Connect &amp; save</strong> on your own headset. Check that neither device is on isolated guest Wi-Fi.</p>
 </section>
+<section id="formats">
+  <h2>Match the view to your movie</h2>
+  <p>Use <strong>Presets</strong> for common combinations. In <strong>View</strong>, Projection sets the shape of the picture and Eye layout tells PigeonVR which part goes to each eye. You can change either during playback.</p>
+  <h3>Two images or a squeezed picture?</h3>
+  <p>Start with <strong>Eye layout → Auto</strong>. If you see two pictures next to one another, choose <strong>SBS</strong>. For stacked images, choose <strong>Over-Under</strong>. Check <strong>Stereo packing</strong> for half or full resolution. For untagged frame-sequential H.264, choose <strong>Left frame first</strong> or <strong>Right frame first</strong>.</p>
+  <p>Leave Auto on for compatible spatial MV-HEVC files and MVC 3D movies. Native stereo already contains both views, so AI conversion stays off.</p>
+  <h3>Blu-ray files</h3>
+  <p>Open a supported unencrypted ISO or select the BDMV folder in the file browser. Use <strong>Titles and chapters</strong> on the remote to switch titles or jump to a chapter.</p>
+  <h3>Immersive footage and background masking</h3>
+  <p>Choose <strong>VR180</strong> or <strong>VR360</strong> for equirectangular video. For other recordings, match the source to <strong>Fisheye 180°</strong>, <strong>Cube 3×2</strong> or <strong>EAC</strong> (equi-angular cubemap).</p>
+  <p>To see your room through a solid backdrop, enable <strong>View → Passthrough Video</strong>. In <strong>Mask</strong>, select green, blue or gray and set the gray level if needed. Increase Range to hide leftover patches or lower it if parts of the subject disappear.</p>
+</section>
+<section id="screen">
+  <h2>Adjust the screen and lighting</h2>
+  <p>In Cinema, open <strong>Environments</strong>. Choose Theater for tiered seating, Starlit Ridge for a mountain view, Void for darkness or Passthrough to keep your surroundings visible. In Theater, aim away from the remote, hold the right trigger and nudge the right stick forward or back to change rows.</p>
+  <p>Let the remote fade to dim the house lights. Turn on <strong>Ambient lighting</strong> to cast colors from supported video into the scene.</p>
+  <p>In <strong>Screen settings</strong>, adjust the size of a movable screen and choose flat or curved viewing at 30°, 60° or 90°. In <strong>Video settings</strong>, change zoom, aspect ratio or crop. Try a 2.39:1 crop for a widescreen movie with black bars inside a 16:9 frame. <strong>Reset video</strong> restores the original framing.</p>
+</section>
 <section id="theaters">
   <h2>Import a custom theater</h2>
   <ol>
-    <li>Save a self-contained binary glTF 2.0 file (.glb) on your Quest. Try <a href="/PigeonVRPlayer/assets/midnight.glb" download>Midnight, our starter theater</a>. If you download it on a computer, transfer the file to your headset first.</li>
+    <li>Save a self-contained binary glTF 2.0 file (.glb) up to 200 MiB on your Quest. Try <a href="/PigeonVRPlayer/assets/midnight.glb" download>Midnight, our starter theater</a>. If you download it on a computer, transfer the file to your headset first.</li>
     <li>Open <strong>Environments → Custom theaters → Import .glb</strong> in PigeonVR and select the file.</li>
     <li>In <strong>My theaters</strong>, select the room and choose <strong>Load theater</strong>. Use <strong>Adjust</strong> to set seat height, screen distance and brightness.</li>
   </ol>
+  <p>Use <strong>Create with AI</strong> to copy a design prompt for ChatGPT, Claude or Gemini, or visit <strong>Discord Community</strong> for shared rooms. Download the finished GLB before importing it.</p>
+  <h3>Placement and animation</h3>
+  <p>In <strong>Adjust</strong>, turn off <strong>Anchor screen</strong> to move or resize the picture. Turn it back on to save that position for Recenter. Enable <strong>Curved screen</strong> to use the curve set for this room.</p>
+  <p>Under <strong>Performance</strong>, check scene and lighting update rates. For an animated GLB, pause or resume the first playable clip independently of the movie. Auto adapts between 30 and 15 Hz. You can also choose a fixed rate or Full.</p>
   <h3>Room won’t load?</h3>
-  <p>Switch to a built-in environment and try the starter file. If that works, re-export your model with textures and buffers embedded. If the screen faces the wrong way, check that the seats face +Z with Y up. For layout guidance, <strong>Create with AI</strong> provides a design prompt for an external tool.</p>
+  <p>Switch to a built-in environment and try the starter file. If that works, re-export your model with textures and buffers embedded. If the screen faces the wrong way, check that the seats face +Z with Y up.</p>
+</section>
+<section id="audio">
+  <h2>Choose sound and subtitles</h2>
+  <p>Open <strong>Audio tracks</strong> to switch language or commentary. <strong>Use default</strong> returns to automatic selection. If a track fails, try another or choose <strong>Continue without audio</strong> when offered.</p>
+  <p>For compatible multichannel soundtracks, enable <strong>Head-tracked cinema</strong> so sound stays in place as you turn. Supported AmbiX recordings carry their own directional audio.</p>
+  <h3>Find captions in your language</h3>
+  <p>In <strong>Subtitles</strong>, choose <strong>Movie track</strong> for embedded text, <strong>Open file</strong> for SRT or WebVTT, or <strong>Shared files</strong> for captions found beside a network movie. Use <strong>Settings</strong> to move captions earlier or later.</p>
+  <p>Choose your language and enable <strong>Auto subtitles</strong> to check available tracks, nearby subtitle files and online matches. Use <strong>Search</strong> to correct the title, year or episode. Online searches can send the title, language and a file fingerprint to the subtitle provider.</p>
+  <p>Subtitles provided by <a href="https://opensubtitles.com/">OpenSubtitles.com</a>. Coverage and download limits vary. If prompted, you can sign in for the session to use your own allowance.</p>
+</section>
+<section id="controls">
+  <h2>Controls and screenshots</h2>
+  <p>Press a trigger or pinch the picture to show the remote. Select empty space to hide it. Open <strong>Controls</strong> or <strong>Help</strong> to replay the Quick start demonstrations for controllers and hands or turn off playback tips.</p>
+  <p>Hold the right grip to move the remote or a floating screen. Drag a highlighted corner to resize it. Face forward and select <strong>Recenter</strong> at the top of the remote to bring the view back in front of you.</p>
+  <p>Drag the timeline and release to seek, or skip five seconds in either direction. Point at the speaker to reveal the volume slider. Tap it to mute or restore sound.</p>
+  <p>In Cinema, throw eggs or tomatoes at the screen or fire a confetti popper. Turn off <strong>Environments → Emotes</strong> to remove props and silence crowd reactions.</p>
+  <h3>Save a screenshot</h3>
+  <p>Tap the camera at the top right. Find the watermarked 1920 × 1080 PNG in <strong>Pictures/PigeonVR</strong>. The capture uses the left eye for 3D and omits the remote, system UI and passthrough background. Embedded YouTube videos and protected surfaces can’t be captured.</p>
+</section>
+<section id="preview">
+  <h2>Features in newer test builds</h2>
+  <p>These controls may differ from version 1.0.1 and may be missing from your store build.</p>
+  <p><strong>AI 3D.</strong> Tap <strong>⚡3D</strong> beside Presets to toggle Standard depth. Hover to see the active model, resolution or reason conversion is unavailable. The player remembers your choice, skips incompatible video and can estimate depth from an SDR copy of HDR footage.</p>
+  <p><strong>Live IPTV.</strong> Open <strong>Open file → IPTV</strong> and load your own local M3U playlist or add an HTTPS playlist URL. Use Channels, previous and next, or mark favorites. Refresh a playlist when the channel list changes.</p>
+  <p><strong>Stream history.</strong> Compatible seekable streams, including Stremio movies and episodes, can appear in Continue watching and Recently played with a title and timestamp.</p>
+  <p><strong>Subtitles.</strong> Choose an embedded text track under Tracks. In Settings, preview size, color, outline, shadow, background opacity, vertical position and stereo depth.</p>
+  <p><strong>Extra theaters.</strong> With the optional room pack installed, My theaters includes Saturn Observation Deck, Cyberpunk Rooftop, The Caldera, Hanami Midnight Bay and Abyssal Grand Cinema. Select a room to load, adjust or delete it.</p>
+  <p><strong>Headset tracking.</strong> Newer builds support both rotation-only tracking (3DoF) and full positional tracking (6DoF). If the screen is off-center after a tracking change, face forward and select Recenter.</p>
 </section>
 <section id="playback">
   <h2>Playback troubleshooting</h2>
