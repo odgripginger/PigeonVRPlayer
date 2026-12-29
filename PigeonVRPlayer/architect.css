@@ -1,0 +1,24 @@
+.architect {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.architect h1 { font-size: clamp(2.8rem, 5.6vw, 5.5rem); letter-spacing: -.018em; text-wrap: balance; }
+.architect img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.architect figcaption { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+.architect button { cursor: pointer; font: 700 1rem var(--body); }
+.architect button[hidden] { display: none; }
+.architect [role="status"]:not(:empty) { margin-top: .6rem; color: var(--accent); }
+#prompt { min-width: 0; overflow-wrap: anywhere; }
+#prompt p { margin-top: 1rem; }
+#prompt pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  font-size: .92rem;
+}
+@media (max-width: 48rem) {
+  .architect { grid-template-columns: minmax(0, 1fr); }
+}

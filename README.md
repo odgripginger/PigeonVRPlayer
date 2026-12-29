@@ -9,3 +9,7 @@ Static HTML and CSS for Rosetta Studios and PigeonVR Player.
 Netlify publishes the repository root from main without a build step. The root index.html is the publisher homepage. Edit the app and policy pages in PigeonVRPlayer/. The _redirects file defines the extensionless app routes and preserves the old root policy links.
 
 The homepage trailer uses `netlify/functions/pigeonvr-trailer.mjs` to resolve Meta’s temporary MP4 URL from the PigeonVR Player listing. Use `netlify dev` for local playback. The player links to the store if the trailer cannot load.
+
+## Theater creation guide
+
+Edit `PigeonVRPlayer/architect.txt`, run `python render_architect.py` and commit both the text and the refreshed static HTML. The public [guide](https://rosettaindia.com/PigeonVRPlayer/architect) works without JavaScript. Keep the section headings in sync with the renderer and retain the opening title, key marker names and final import instructions for Quest validation. The app downloads the plain text and ships a snapshot for first use offline.
