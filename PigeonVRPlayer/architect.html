@@ -47,9 +47,13 @@
         <li><a href="#lighting">Materials and lighting</a></li>
         <li><a href="#speakers">Spatial speakers</a></li>
         <li><a href="#effects">Soundtrack effects</a></li>
-        <li><a href="#export">Export examples</a></li>
+        <li><a href="#export">GLB export</a></li>
+        <li><a href="#limits">Import limits</a></li>
         <li><a href="#audio-checks">Audio validation</a></li>
-        <li><a href="#checks">Final checks</a></li>
+        <li><a href="#checks">Screen clearance</a></li>
+        <li><a href="#reference">Reference view</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="/PigeonVRPlayer/theater-reference-config.json">Reference settings (JSON)</a></li>
       </ul>
     </nav>
     <article id="prompt" class="resource-content" aria-label="Full theater prompt">
@@ -75,7 +79,7 @@
 <section id="lighting">
   <h2>Finish materials and lighting</h2>
   <p>Use metallic-roughness PBR for physical objects that receive room or movie light. Keep base colours free of baked illumination. Use sRGB for base colour and emissive textures. Use linear values for factors, vertex colours, occlusion, normal, roughness and metalness data. Match grain scale and add texture detail where visible. For white cloth use a neutral light fabric, neutral RGB factors and untinted vertex colours. Keep folds visible through geometry and restrained local shading.</p>
-  <p>Apply contact shading once. Prefer a separate occlusion map for lit surfaces. If using COLOR_0 as shading, keep exposed regions near neutral white and reserve darkening for contacts. Do not multiply full baked lighting into a material that will be lit again.</p>
+  <p>Author ambient occlusion (AO) for lit surfaces. The room-v1 profile skips the player&#x27;s legacy AO bake. Bake soft contact shadows into a glTF occlusionTexture (red channel) or use restrained COLOR_0 vertex shading. Apply contact shading once. Keep exposed vertex colours near neutral white. Check corners, furniture feet and joints from the seat. Avoid baking a moving object&#x27;s shadow into a fixed surface.</p>
   <p>Use KHR_materials_unlit for distant skies, panoramas and other surfaces with a finished baked appearance. Put their appearance in baseColorTexture and declare the extension in extensionsUsed. Reserve emissive materials for actual light sources and reactive accents. Keep every fixture convincing without bloom. Put light spill on nearby receiving surfaces, avoid detached glow planes and check source alignment in stereo. Do not depend on custom shaders or embedded lights.</p>
 </section>
 <section id="speakers">
@@ -105,11 +109,29 @@
 </section>
 <section id="export">
   <h2>Export a portable GLB</h2>
-  <p>Optionally include &quot;pigeonVR&quot;:{&quot;profile&quot;:&quot;room-v1&quot;} inside asset.extras as descriptive metadata. The player ignores this hint. Keep the marker under an identity root. In Blender before Y-up export use (0,-12.38,4.83931). For a Python glTF generator, add this node to the scene.</p>
+  <p>Set asset.extras.pigeonVR.profile to the exact string &quot;room-v1&quot; in the exported GLB. Merge this field with existing metadata and verify it after export. For example, the asset object can look like this.</p>
+  <pre><code>    {&quot;version&quot;:&quot;2.0&quot;,&quot;extras&quot;:{&quot;pigeonVR&quot;:{&quot;profile&quot;:&quot;room-v1&quot;}}}</code></pre>
+  <p>This profile selects calibrated lighting, including a minimum level of neutral light and limits on movie light spill. Missing or unknown profiles use legacy lighting. Import checks run for all profiles. Use standard glTF materials and omit executable code or custom shader dependencies.</p>
+  <p>Keep PigeonScreenCenter under an identity root. In Blender before Y-up export use (0,-12.38,4.83931). For a Python glTF generator, add this node to the scene.</p>
   <pre><code>    marker = {&quot;name&quot;: &quot;PigeonScreenCenter&quot;,
               &quot;translation&quot;: [0, 4.83931, 12.38]}</code></pre>
   <p>Use indexed triangles only (mode 4), Uint16 or Uint32 indices, finite positions, unit normals and valid UVs. Embed PNG textures. Avoid external URIs and required compression extensions. Batch compatible static pieces by material and by room region. Preserve animated parts, markers and reactive materials independently. Limit transparent layers.</p>
-  <p>Limits are 200 MiB for the GLB and 8 MiB for metadata excluding binary chunks and inline image or buffer data. Simplify unseen detail.</p>
+</section>
+<section id="limits">
+  <h2>Stay within PigeonVR import limits</h2>
+  <p>Treat these limits as hard ceilings. Leave headroom for video playback. Count repeated geometry once per instance in the active scene.</p>
+  <pre><code>    GLB file                         200 MiB
+    Scene metadata                     8 MiB
+    Nodes                             16,384
+    Node hierarchy depth                 128
+    Primitives, defined and instanced  65,536 each
+    Instanced vertices             3,000,000
+    Instanced triangles            4,000,000
+    Images                               128
+    Width or height per image          8,192 px
+    Decoded textures with mipmaps      512 MiB</code></pre>
+  <p>The metadata budget excludes binary chunks and inline image or buffer data. Estimate decoded texture memory across all images at four bytes per pixel, including every mip level down to 1 x 1. Halve each dimension per level, rounding down to at least one. Six 2048 x 2048 faces cost about 128 MiB. Six 4096 x 4096 faces alone use almost the entire 512 MiB budget, even if the PNG files are small.</p>
+  <p>Simplify hidden geometry, share textures and favour opaque surfaces. Review transparency if the scene exceeds 16 blended draw calls or 50% transparent coverage. These are warning thresholds. Aim for 18 to 22 source texels per degree in the main view. Inspect fine detail and frame pacing on Quest before claiming a performance result.</p>
 </section>
 <section id="audio-checks">
   <h2>Validate audio routing</h2>
@@ -121,10 +143,29 @@
   <p>Report the selected layout, marker count, signal-to-object assignments, checks performed and any untested playback cases. Distinguish static GLB checks from audio playback tests. Never claim to have heard or seen a response that you only inferred from names.</p>
 </section>
 <section id="checks">
-  <h2>Inspect and deliver</h2>
-  <p>Reopen the exact delivery GLB. Verify the header, lengths, buffers, JSON indices, triangle indices, winding, textures, material assignments, root transforms, markers and animation tracks. Check key counts, strictly increasing times and loop continuity. Test the whole opening from both eyes with a small lean and through all animation extremes. Include transparent effects and moving curtains. Repair failures and repeat the checks before delivery.</p>
-  <p>For previews, use the exported materials unchanged in a glTF viewer. Never replace PBR with emission, add preview-only bloom or recolour the render. Use the published PigeonVR reference setup if supplied. Otherwise use neutral lighting and label the preview approximate. Check forward, left, right, up and behind. Test both eyes with the movie off, dark and bright temporary frames, and reactive effects at rest and peak. Inspect whites, joins, shadows, attachments and glows. Keep test overlays out of the GLB.</p>
+  <h2>Check screen clearance</h2>
+  <p>Reopen the exact delivery GLB. Run automatic preflight checks when available. Verify the room-v1 tag, header, lengths, buffers, JSON indices, triangle indices, winding, textures, material assignments, root transforms, markers and animation tracks. Check key counts, strictly increasing times and loop continuity. Report any limits exceeded or checks you could not run. Repair failures and recheck the final file.</p>
+  <p>Static clearance. PigeonVR preflights imports for malformed geometry and resource limits. It warns about screen anchors, static sightline intrusions, dark COLOR_0, low texel density and transparency. Verify the whole 14.8 x 7.2 m opening from both eyes. The static sightline test uses a 72 mm eye separation at the central seat.</p>
+  <p>Moving clearance. Independently sweep all moving parts through their full range, including positions between keyframes, full rotations, curtains, transparent effects and peak audio poses. Check both eyes from the seat and at 0.25 m leans to both sides. Check simultaneous effects. Keep clearances valid when the movie is off, dark and bright. A static pass cannot establish moving clearance.</p>
+</section>
+<section id="reference">
+  <h2>Check the reference view</h2>
+  <p>For previews, use the exported materials unchanged in a glTF viewer. Never replace PBR with emission, add preview-only bloom or recolour the render. Use the following settings for a repeatable reference view. The complete configuration is at https://rosettaindia.com/PigeonVRPlayer/theater-reference-config.json</p>
+  <pre><code>    Camera       1920 x 1080 per eye, 90 degrees horizontal
+    Clipping     near 0.05 m, far 100 m
+    Seat         (0,2.59,0), facing +Z, 64 mm eye separation
+    Views        centred, lean +/-0.25 m, turn +/-45 degrees
+    Ambient RGB  (0.22,0.22,0.22) with theater.env at 0.45
+    Fallback     (0.5,0.5,0.5) with environment intensity 0
+    Sun RGB      (0.7,0.7,0.7), direction (-0.5,-1,0.3)
+    Output       exposure 1.0, linear tone curve, sRGB</code></pre>
+  <p>Use the fallback when the theater.env lighting map is unavailable. Disable movie light spill, room fade and post effects for reference captures only. Compare rest at 0 s with silent audio against peak at 1 s with full audio. Label external previews approximate and disclose any substitutions. The 64 mm reference camera and the wider static clearance test serve different purposes.</p>
+  <p>Also look up and behind. Inspect whites, joins, shadows, attachments and glows. Keep test overlays out of the GLB. Check ordinary playback separately with the player&#x27;s normal lighting and motion enabled.</p>
+</section>
+<section id="delivery">
+  <h2>Deliver the theater</h2>
   <p>Provide the downloadable GLB and, when possible, a seated preview. Report file size, native scenery resolutions, checks performed and anything unverified. Only claim Quest validation after testing on a headset. If direct file generation is unavailable, provide a complete runnable generator with export instructions and state what remains unverified. On Quest, download the GLB, open Environments &gt; Custom theaters &gt; Import .glb and select it. Check the view with a movie playing, then try Sound FX and Creator layout if included.</p>
+  <p>Guide revision 3</p>
 </section>
 <!-- prompt end -->
     </article>

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "profile": "room-v1",
+  "lighting": {
+    "environmentMap": "theater.env",
+    "ambientColor": [0.22, 0.22, 0.22],
+    "ambientFallbackColor": [0.5, 0.5, 0.5],
+    "sunColor": [0.7, 0.7, 0.7],
+    "sunDirection": [-0.5, -1.0, 0.3],
+    "environmentIntensity": 0.45,
+    "neutralMinFill": 0.08,
+    "maxMovieSpillScale": 1.0,
+    "exposure": 1.0,
+    "toneCurve": "linear",
+    "outputColorSpace": "sRGB",
+    "disableMovieSpill": true,
+    "disableRoomFade": true,
+    "disablePostEffects": true
+  },
+  "camera": {
+    "width": 1920,
+    "height": 1080,
+    "horizontalFovDegrees": 90.0,
+    "near": 0.05,
+    "far": 100.0,
+    "ipdMeters": 0.064,
+    "eyeHeightMeters": 2.59,
+    "screenCenter": [0.0, 4.83931, 12.38],
+    "screenOpening": [14.8, 7.2]
+  },
+  "poses": {
+    "seat_rest": { "position": [0.0, 0.0, 0.0], "yawDegrees": 0.0, "pitchDegrees": 0.0 },
+    "seat_lean_left": { "position": [-0.25, 0.0, 0.0], "yawDegrees": 0.0, "pitchDegrees": 0.0 },
+    "seat_lean_right": { "position": [0.25, 0.0, 0.0], "yawDegrees": 0.0, "pitchDegrees": 0.0 },
+    "seat_turn_left": { "position": [0.0, 0.0, 0.0], "yawDegrees": 45.0, "pitchDegrees": 0.0 },
+    "seat_turn_right": { "position": [0.0, 0.0, 0.0], "yawDegrees": -45.0, "pitchDegrees": 0.0 }
+  },
+  "timing": {
+    "restAnimationSeconds": 0.0,
+    "peakAnimationSeconds": 1.0,
+    "frozenAudioSilent": 0.0,
+    "frozenAudioPeak": 1.0
+  },
+  "gates": {
+    "neutralGreyMaxChannelDeviationRatio": 0.05,
+    "haloMaxCenterOffsetPixels": 2.0,
+    "minMainViewTexelsPerDegree": 18.0,
+    "targetMainViewTexelsPerDegreeMax": 22.0,
+    "frameBudget72HzMs": 13.9,
+    "frameBudget90HzMs": 11.1
+  }
+}
