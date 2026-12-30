@@ -25,7 +25,7 @@
     <div>
       <p class="eyebrow">PigeonVR Player · Create with AI</p>
       <h1>Theater creation guide</h1>
-      <p>Paste the full prompt into your AI chat. Describe the room you want, then <a href="/PigeonVRPlayer/support#theaters">import the finished GLB</a> on Quest.</p>
+      <p>Paste the full prompt into your AI chat. Include a setting or let the assistant suggest three ideas, then <a href="/PigeonVRPlayer/support#theaters">import the finished GLB</a> on Quest.</p>
       <div class="feature-actions">
         <button class="button" type="button" id="copy" hidden>Copy full prompt</button>
         <a href="/PigeonVRPlayer/architect.txt">Plain text <span aria-hidden="true">↗</span></a>
@@ -55,60 +55,51 @@
 <!-- prompt start -->
 <section id="brief">
   <h2>Design a PigeonVR theater</h2>
-  <p>First ask me about the setting, visual style, spatial speakers, audio-reactive lighting and motion. Offer a few concrete options for anything I have left open. Wait for my reply before building. If I have already provided the complete brief, use it.</p>
-  <p>Create one original, self-contained binary glTF 2.0 file named custom_theater.glb for PigeonVR Player on Meta Quest. Keep all geometry, textures and animations inside it. The player supplies the movie. Never include a movie, audio track or screen mesh in the GLB.</p>
+  <p>Build from my brief in one pass. If the setting is missing and I have not asked you to choose, ask one short question with three ideas. Wait for my reply in that case only. Otherwise proceed. Respect explicit choices. Default to a cohesive stylised interior or landscape, concealed 7.1 speaker markers where plausible, subtle ambient movement and no reactive effects unless requested. Mention assumptions at delivery.</p>
+  <p>Deliver one original, self-contained binary glTF 2.0 file for PigeonVR Player on Meta Quest. Use a descriptive .glb name or custom_theater.glb. Embed all assets. PigeonVR supplies the movie. Omit the screen mesh, movie and audio tracks.</p>
 </section>
 <section id="seat">
   <h2>Compose the view from the seat</h2>
-  <p>Choose one architectural idea that fits the brief. Repeat its shapes in the supports, trim and lighting. For a mountain observatory, for example, echo the curve of the roof in the brass window frames and the rim of the viewing platform. Give the room a focal point when the movie is off. Keep the screen surround quiet and dark during playback.</p>
+  <p>Build the place I describe. A home should feel lived in. Do not add rows of seats, a stage or a visible screen frame unless appropriate. Repeat a few shapes and materials. Give the screen-off view a focal point and add two or three specific details worth discovering, without explanatory labels. Keep picture edges and subtitles clear.</p>
   <p>Design for 1:1 stereo VR in meters, Y up, floor at y=0, viewing tier at y=1.28. The seated eyes are at (0,2.59,0) facing +Z, with +X left from the viewer&#x27;s perspective. These coordinates describe the exported glTF scene. Convert your authoring tool&#x27;s axes exactly once.</p>
   <p>Place an empty node named PigeonScreenCenter at world position (0,4.83931,12.38). Leave a 14.8 x 7.2 m opening around the centered 12.8 x 7.2 m movie. At z=12.38 the opening spans x=-7.4 to 7.4 and y=1.23931 to 8.43931. Keep the entire sightline from both eyes to this opening clear, including every position of moving props. Put trim outside the opening. No screen mesh.</p>
 </section>
 <section id="depth">
   <h2>Build depth in layers</h2>
-  <p>Model nearby surfaces in real 3D so leaning reveals their depth. Give the floor an edge, rails a profile and furniture a believable thickness. Bevel edges that catch light. Add joints, recessed panels and supports where parts meet. Check the sides, ceiling and space behind the viewer. Leave room to turn and lean.</p>
-  <p>Use a second layer of architecture or scenery at middle distance. Vary spacing, silhouette and scale deliberately. Spend detail on shapes visible from the seat. Remove hidden faces and decorative clutter that competes with subtitles.</p>
-  <p>For distant scenery, use a seamless 2:1 equirectangular panorama when it suits the setting. If image generation is available, create the distant landscape separately with a level horizon, consistent light direction and no baked-in seating or movie. Map it inside a large inward-facing sphere. Inspect the seam, poles, horizon and orientation from inside. Keep nearby objects out of the panorama to preserve stereo depth.</p>
+  <p>Model nearby objects in real 3D. Give furniture thickness, bevels, joints, supports and contact shadows. Keep parts attached to a common local frame. Leave room to turn and lean. Use single double-sided surfaces or solid thickness for fabric and leaves. Avoid coincident faces, floating decals and coplanar trim.</p>
+  <p>Layer distinctive scenery at middle distance, especially 35 to 65 degrees to either side of forward and above the movie. Check the sides, ceiling and rear. Spend detail where the viewer sees it.</p>
+  <p>Plan distant scenery by visible angle. For windows or openings, generate separate, coordinated native-resolution views for the front and visible sides on the first pass. Aim for about 20 source pixels per degree in the main view, roughly 1800 useful pixels across 90 degrees. Count only the part of the image actually mapped there. For an open environment, use a coherent high-resolution 360 panorama or six matching cubemap faces, ideally 2048 square each or better where available. If resolution is limited, prioritise visible sectors and report the achieved detail. Never claim upscaled detail as native.</p>
+  <p>Match camera projection, horizon, landmarks, exposure and lighting across views. Place distant artwork on inward-facing geometry beyond the movie. Keep nearby props, rain and window frames in 3D. Hide joins behind architecture where possible and inspect them from both eyes while leaning. Prefer opaque joins. Use lossless PNG for the artwork.</p>
 </section>
 <section id="lighting">
   <h2>Finish materials and lighting</h2>
-  <p>Choose a restrained palette and a clear source of light. Use glTF metallic-roughness PBR materials. Give wood a consistent grain scale, fabric soft highlights and metal a distinct roughness. Use UVs, subtle surface variation and tangent-space normal maps where they improve the seated view. Avoid uniform plastic surfaces, stretched textures and obvious tiling.</p>
-  <p>Bake soft contact shadows at joints and indirect light around fixtures. Use an occlusion texture or gentle vertex shading in COLOR_0. Inspect dark areas before combining baked shadows with player shading. Keep the main surfaces responsive to light. Reserve emissive detail for visible sources and subtle glows. Avoid relying on renderer-specific lights, bloom or custom shaders.</p>
+  <p>Use metallic-roughness PBR for physical objects that receive room or movie light. Keep base colours free of baked illumination. Use sRGB for base colour and emissive textures. Use linear values for factors, vertex colours, occlusion, normal, roughness and metalness data. Match grain scale and add texture detail where visible. For white cloth use a neutral light fabric, neutral RGB factors and untinted vertex colours. Keep folds visible through geometry and restrained local shading.</p>
+  <p>Apply contact shading once. Prefer a separate occlusion map for lit surfaces. If using COLOR_0 as shading, keep exposed regions near neutral white and reserve darkening for contacts. Do not multiply full baked lighting into a material that will be lit again.</p>
+  <p>Use KHR_materials_unlit for distant skies, panoramas and other surfaces with a finished baked appearance. Put their appearance in baseColorTexture and declare the extension in extensionsUsed. Reserve emissive materials for actual light sources and reactive accents. Keep every fixture convincing without bloom. Put light spill on nearby receiving surfaces, avoid detached glow planes and check source alignment in stereo. Do not depend on custom shaders or embedded lights.</p>
 </section>
 <section id="speakers">
   <h2>Place spatial speakers</h2>
-  <p>When requested, add static empty speaker nodes named PigeonSpeaker_&lt;channel&gt;, for example PigeonSpeaker_FL. Put each at its physical source. FL and FR flank the screen with FL at positive X. Place side speakers beside the listener and rear speakers behind. Use C for mono, FL and FR for stereo, add C, LFE and SL/SR or BL/BR for 5.1, and include both pairs for 7.1. Speaker markers are independent of reactive effects.</p>
+  <p>Unless I request a different layout or no speakers, use concealed 7.1 markers where plausible. Add static empty speaker nodes named PigeonSpeaker_&lt;channel&gt;, for example PigeonSpeaker_FL. Put each at its physical source. FL and FR flank the screen with FL at positive X. Place side speakers beside the listener and rear speakers behind. Use C for mono, FL and FR for stereo, add C, LFE and SL/SR or BL/BR for 5.1, and include both pairs for 7.1. Speaker markers are independent of reactive effects.</p>
 </section>
 <section id="effects">
   <h2>Add soundtrack effects</h2>
-  <p>For requested effects use the case-sensitive name PigeonAudio_&lt;ch&gt;_&lt;band&gt;. Use All for the whole mix or a channel code from the speaker layout. Choose Level, Bass, Mid or Treble. PigeonAudio_FL_Bass follows front-left bass. PigeonAudio_All_Level works across layouts. Missing channels stay idle. Use All or FL and FR for stereo testing.</p>
-  <p>Name up to 16 reactive materials with these signals and give each a nonzero emissiveFactor over a dark base. For example, pair soft front-left and front-right cove lights with their own bass signals. Keep motion gentle and away from the picture. Avoid strobes. The player analyzes audio locally.</p>
+  <p>Only add audio-reactive lighting or motion when requested. Use case-sensitive names PigeonAudio_&lt;ch&gt;_&lt;band&gt;. Use All for the whole mix or a channel code from the speaker layout. Choose Level, Bass, Mid or Treble. PigeonAudio_FL_Bass follows front-left bass. PigeonAudio_All_Level works across layouts. Missing channels stay idle. Use All or FL and FR for stereo testing.</p>
+  <p>Name up to 16 lit PBR materials with these signals, leave KHR_materials_unlit off these reactive materials and give each a nonzero emissiveFactor over a dark base. Keep motion gentle and away from the picture. Avoid strobes. The player analyzes audio locally.</p>
   <p>Use one clip per signal name and separate target nodes for each clip. A pose clip such as PigeonAudio_All_Bass moves from rest at 0s to peak at 1s. A speed clip such as PigeonAudio_FR_Mid_Speed runs a seamless loop and stops in place during silence. Key translation, rotation or scale. Put ordinary ambient motion in the first untagged clip. Make the room look finished with all effects at rest.</p>
 </section>
 <section id="export">
   <h2>Export a portable GLB</h2>
-  <p>Use Python, Blender or Three.js. Here are alternative examples of the same empty marker. Use only the one for your authoring tool. Attach it to an untransformed scene root and check its exported coordinates.</p>
-  <p>Python glTF node dictionary</p>
+  <p>Optionally include &quot;pigeonVR&quot;:{&quot;profile&quot;:&quot;room-v1&quot;} inside asset.extras as descriptive metadata. The player ignores this hint. Keep the marker under an identity root. In Blender before Y-up export use (0,-12.38,4.83931). For a Python glTF generator, add this node to the scene.</p>
   <pre><code>    marker = {&quot;name&quot;: &quot;PigeonScreenCenter&quot;,
               &quot;translation&quot;: [0, 4.83931, 12.38]}</code></pre>
-  <p>Blender Python with Y-up glTF export</p>
-  <pre><code>    import bpy
-    marker = bpy.data.objects.new(&quot;PigeonScreenCenter&quot;, None)
-    bpy.context.scene.collection.objects.link(marker)
-    marker.location = (0, -12.38, 4.83931)</code></pre>
-  <p>Three.js before binary GLTFExporter export</p>
-  <pre><code>    const marker = new THREE.Object3D();
-    marker.name = &quot;PigeonScreenCenter&quot;;
-    marker.position.set(0, 4.83931, 12.38);
-    scene.add(marker);</code></pre>
-  <p>Use indexed triangles only (mode 4), Uint16 or Uint32 indices, finite positions, normalized normals and valid UVs for textures. Use embedded PNG or JPEG images. Avoid external URIs and required compression extensions. Merge compatible static pieces by material, reuse textures and limit transparent layers. Preserve independent animation targets and empty markers.</p>
-  <p>Keep the GLB at or below 200 MiB and scene metadata within 8 MiB, excluding binary chunks and inline image or buffer data. Treat these as ceilings. Reduce texture resolution and mesh density where detail is invisible from the seat.</p>
+  <p>Use indexed triangles only (mode 4), Uint16 or Uint32 indices, finite positions, unit normals and valid UVs. Embed PNG textures. Avoid external URIs and required compression extensions. Batch compatible static pieces by material and by room region. Preserve animated parts, markers and reactive materials independently. Limit transparent layers.</p>
+  <p>Limits are 200 MiB for the GLB and 8 MiB for metadata excluding binary chunks and inline image or buffer data. Simplify unseen detail.</p>
 </section>
 <section id="checks">
   <h2>Inspect and deliver</h2>
-  <p>Reopen the exported file. Verify the GLB header, lengths, scene roots, JSON indices, buffer ranges, triangle winding, textures, names and world transforms. Check strictly increasing animation times, matching key counts and loop continuity. Confirm both eye views stay clear throughout the full range of motion, including peak effects and a small lean.</p>
-  <p>When rendering is available, render from the seat facing forward, left, right, up and behind. Preview a temporary movie rectangle at the specified position with both bright and dark frames. Inspect scale, seams, floating props, shadow detail and distractions. Correct defects, remove the preview rectangle and check the final export again. Report only checks actually performed. Leave headset performance and comfort for a real Quest test.</p>
-  <p>Provide the downloadable custom_theater.glb. If direct file generation is unavailable, provide a complete runnable generator with export instructions and state what remains unverified. On Quest, download the GLB, open Environments &gt; Custom theaters &gt; Import .glb and select it. Check the view with a movie playing, then try Sound FX and Creator layout if included.</p>
+  <p>Reopen the exact delivery GLB. Verify the header, lengths, buffers, JSON indices, triangle indices, winding, textures, material assignments, root transforms, markers and animation tracks. Check key counts, strictly increasing times and loop continuity. Test the whole opening from both eyes with a small lean and through all animation extremes. Include transparent effects and moving curtains. Repair failures and repeat the checks before delivery.</p>
+  <p>For previews, use the exported materials unchanged in a glTF viewer. Never replace PBR with emission, add preview-only bloom or recolour the render. Use the published PigeonVR reference setup if supplied. Otherwise use neutral lighting and label the preview approximate. Check forward, left, right, up and behind. Test both eyes with the movie off, dark and bright temporary frames, and reactive effects at rest and peak. Inspect whites, joins, shadows, attachments and glows. Keep test overlays out of the GLB.</p>
+  <p>Provide the downloadable GLB and, when possible, a seated preview. Report file size, native scenery resolutions, checks performed and anything unverified. Only claim Quest validation after testing on a headset. If direct file generation is unavailable, provide a complete runnable generator with export instructions and state what remains unverified. On Quest, download the GLB, open Environments &gt; Custom theaters &gt; Import .glb and select it. Check the view with a movie playing, then try Sound FX and Creator layout if included.</p>
 </section>
 <!-- prompt end -->
     </article>
