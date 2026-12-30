@@ -52,6 +52,7 @@
         <li><a href="#audio-checks">Audio validation</a></li>
         <li><a href="#checks">Screen clearance</a></li>
         <li><a href="#reference">Reference view</a></li>
+        <li><a href="#quest">Quest verification</a></li>
         <li><a href="#delivery">Delivery</a></li>
         <li><a href="/PigeonVRPlayer/theater-reference-config.json">Reference settings (JSON)</a></li>
       </ul>
@@ -162,10 +163,15 @@
   <p>Use the fallback when the theater.env lighting map is unavailable. Disable movie light spill, room fade and post effects for reference captures only. Compare rest at 0 s with silent audio against peak at 1 s with full audio. Label external previews approximate and disclose any substitutions. The 64 mm reference camera and the wider static clearance test serve different purposes.</p>
   <p>Also look up and behind. Inspect whites, joins, shadows, attachments and glows. Keep test overlays out of the GLB. Check ordinary playback separately with the player&#x27;s normal lighting and motion enabled.</p>
 </section>
+<section id="quest">
+  <h2>Verify on Quest when available</h2>
+  <p>For headset testing, start with theater-reference.glb if available. Repeat with the delivered GLB. Compare a left and right eye pair at each of five views (centre, left and right lean, left and right turn). For reactive rooms repeat all five at rest and peak. Check eye order, depth, the full opening, neutral surfaces and fixture alignment. A synthetic peak drives all channels together. Test individual channels separately with real audio.</p>
+  <p>Measure normal playback separately from still capture. Verify the active refresh rate, then record app CPU and GPU frame times separately at 72 Hz and 90 Hz where supported. Compare each with the respective frame budget of 13.9 ms or 11.1 ms. Report the headset, room, playback source, sample duration and missed frames. Label synthetic captures and leave unsupported modes or missing measurements unverified.</p>
+</section>
 <section id="delivery">
   <h2>Deliver the theater</h2>
   <p>Provide the downloadable GLB and, when possible, a seated preview. Report file size, native scenery resolutions, checks performed and anything unverified. Only claim Quest validation after testing on a headset. If direct file generation is unavailable, provide a complete runnable generator with export instructions and state what remains unverified. On Quest, download the GLB, open Environments &gt; Custom theaters &gt; Import .glb and select it. Check the view with a movie playing, then try Sound FX and Creator layout if included.</p>
-  <p>Guide revision 3</p>
+  <p>Guide revision 4</p>
 </section>
 <!-- prompt end -->
     </article>

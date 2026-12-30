@@ -18,6 +18,7 @@ sections = {
     "Validate audio routing": "audio-checks",
     "Check screen clearance": "checks",
     "Check the reference view": "reference",
+    "Verify on Quest when available": "quest",
     "Deliver the theater": "delivery",
 }
 assert [b for b in blocks if b in sections] == list(sections)

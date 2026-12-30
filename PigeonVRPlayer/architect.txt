@@ -135,8 +135,14 @@ Use the fallback when the theater.env lighting map is unavailable. Disable movie
 
 Also look up and behind. Inspect whites, joins, shadows, attachments and glows. Keep test overlays out of the GLB. Check ordinary playback separately with the player's normal lighting and motion enabled.
 
+Verify on Quest when available
+
+For headset testing, start with theater-reference.glb if available. Repeat with the delivered GLB. Compare a left and right eye pair at each of five views (centre, left and right lean, left and right turn). For reactive rooms repeat all five at rest and peak. Check eye order, depth, the full opening, neutral surfaces and fixture alignment. A synthetic peak drives all channels together. Test individual channels separately with real audio.
+
+Measure normal playback separately from still capture. Verify the active refresh rate, then record app CPU and GPU frame times separately at 72 Hz and 90 Hz where supported. Compare each with the respective frame budget of 13.9 ms or 11.1 ms. Report the headset, room, playback source, sample duration and missed frames. Label synthetic captures and leave unsupported modes or missing measurements unverified.
+
 Deliver the theater
 
 Provide the downloadable GLB and, when possible, a seated preview. Report file size, native scenery resolutions, checks performed and anything unverified. Only claim Quest validation after testing on a headset. If direct file generation is unavailable, provide a complete runnable generator with export instructions and state what remains unverified. On Quest, download the GLB, open Environments > Custom theaters > Import .glb and select it. Check the view with a movie playing, then try Sound FX and Creator layout if included.
 
-Guide revision 3
+Guide revision 4
