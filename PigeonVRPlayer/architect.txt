@@ -32,15 +32,36 @@ Use KHR_materials_unlit for distant skies, panoramas and other surfaces with a f
 
 Place spatial speakers
 
-Unless I request a different layout or no speakers, use concealed 7.1 markers where plausible. Add static empty speaker nodes named PigeonSpeaker_<channel>, for example PigeonSpeaker_FL. Put each at its physical source. FL and FR flank the screen with FL at positive X. Place side speakers beside the listener and rear speakers behind. Use C for mono, FL and FR for stereo, add C, LFE and SL/SR or BL/BR for 5.1, and include both pairs for 7.1. Speaker markers are independent of reactive effects.
+Creator layout uses static empty speaker nodes to place sound. Sound FX reads the decoded soundtrack independently. For an audio-reactive room, include a complete 7.1 layout unless I request a different layout or no markers. Conceal the markers when there are no visible speakers. Use exactly one node per selected channel, with these case-sensitive names and positions relative to the seated viewer.
+
+    PigeonSpeaker_FL    Front left, +X
+    PigeonSpeaker_FR    Front right, -X
+    PigeonSpeaker_C     Front centre
+    PigeonSpeaker_LFE   Subwoofer
+    PigeonSpeaker_SL    Side left, +X
+    PigeonSpeaker_SR    Side right, -X
+    PigeonSpeaker_BL    Back left, +X
+    PigeonSpeaker_BR    Back right, -X
+
+Place front speakers ahead of the viewer (+Z), with FL and FR flanking the screen. Place side speakers beside the seat and rear speakers behind it (-Z). Align each marker with the acoustic centre of its speaker, including the subwoofer. Keep markers outside moving groups, even when the speaker cone moves. Use an empty node without mesh, camera or light.
+
+Use C for mono, FL and FR for stereo, or FL, FR, C, LFE and exactly one pair (SL/SR or BL/BR) for 5.1. Use all eight for 7.1. All is a mix signal only. Never create a speaker marker for it.
 
 Add soundtrack effects
 
-Only add audio-reactive lighting or motion when requested. Use case-sensitive names PigeonAudio_<ch>_<band>. Use All for the whole mix or a channel code from the speaker layout. Choose Level, Bass, Mid or Treble. PigeonAudio_FL_Bass follows front-left bass. PigeonAudio_All_Level works across layouts. Missing channels stay idle. Use All or FL and FR for stereo testing.
+Only add audio-reactive lighting or motion when requested. The player analyzes audio locally. Use the following case-sensitive names in the exported GLB. Replace both placeholders. Allowed channel codes are All, FL, FR, C, LFE, SL, SR, BL and BR. Allowed bands are Level, Bass, Mid and Treble. Use All for the whole mix and Level for overall energy. LFE is a channel. Bass is a frequency band.
 
-Name up to 16 lit PBR materials with these signals, leave KHR_materials_unlit off these reactive materials and give each a nonzero emissiveFactor over a dark base. Keep motion gentle and away from the picture. Avoid strobes. The player analyzes audio locally.
+    Material     PigeonAudio_<ch>_<band>
+    Pose clip    PigeonAudio_<ch>_<band>
+    Speed clip   PigeonAudio_<ch>_<band>_Speed
 
-Use one clip per signal name and separate target nodes for each clip. A pose clip such as PigeonAudio_All_Bass moves from rest at 0s to peak at 1s. A speed clip such as PigeonAudio_FR_Mid_Speed runs a seamless loop and stops in place during silence. Key translation, rotation or scale. Put ordinary ambient motion in the first untagged clip. Make the room look finished with all effects at rest.
+Use materials[].name for lights and animations[].name for motion. Naming a mesh or object alone has no effect. Use up to 16 lit PBR materials with a dark base and a nonzero emissiveFactor. Keep KHR_materials_unlit off reactive materials. Share a material across parts that light up together. Reserve _Speed for animations.
+
+Use one clip per signal name per mode. A pose clip runs from rest at 0s to peak at 1s. A speed clip runs a seamless loop and stops in place during silence. A signal can drive both modes on separate nodes. Group all targets for the same signal and mode in one clip. Key translation, rotation or scale and keep each target node exclusive to one clip. Put ordinary ambient motion in the first untagged clip.
+
+For example, place PigeonSpeaker_FL inside the front-left cabinet. Assign PigeonAudio_FL_Level to its illuminated ring and PigeonAudio_FL_Bass to the cone's pose clip. Mirror the routing with PigeonSpeaker_FR, PigeonAudio_FR_Level and PigeonAudio_FR_Bass on the right. Use PigeonAudio_LFE_Level for the subwoofer and PigeonAudio_All_Treble_Speed for a rotating overhead fixture. Keep motion gentle, avoid strobes and preserve the view of the movie.
+
+Missing channels stay idle. For stereo compatibility, give a shared accent its own PigeonAudio_All_Bass or PigeonAudio_All_Level signal, or use FL and FR. A 7.1 marker layout does not create surround channels from stereo. Keep the room visually complete with Sound FX off.
 
 Export a portable GLB
 
@@ -52,6 +73,19 @@ Optionally include "pigeonVR":{"profile":"room-v1"} inside asset.extras as descr
 Use indexed triangles only (mode 4), Uint16 or Uint32 indices, finite positions, unit normals and valid UVs. Embed PNG textures. Avoid external URIs and required compression extensions. Batch compatible static pieces by material and by room region. Preserve animated parts, markers and reactive materials independently. Limit transparent layers.
 
 Limits are 200 MiB for the GLB and 8 MiB for metadata excluding binary chunks and inline image or buffer data. Simplify unseen detail.
+
+Validate audio routing
+
+Reopen the final GLB and check the active scene after export. Compare the speaker node names with the chosen layout. Check for missing, extra or duplicate markers, including hidden duplicates. Resolve parent transforms and verify finite world positions, left/right orientation, front/back placement and alignment with the intended speakers. Confirm that markers stay fixed throughout motion.
+
+For each intended reactive material and clip, match the entire exported name against the appropriate pattern below. Use the first for materials and pose clips and the second for speed clips. Check duplicates within each category. A material and a clip may share a name. Flag misspellings, wrong case, extra spaces and automatic suffixes such as PigeonSpeaker_FL.001. Fix the export and recheck it.
+
+    PigeonAudio_(All|FL|FR|C|LFE|SL|SR|BL|BR)_(Level|Bass|Mid|Treble)
+    PigeonAudio_(All|FL|FR|C|LFE|SL|SR|BL|BR)_(Level|Bass|Mid|Treble)_Speed
+
+Trace every effect to its actual material assignment or animated target. Verify the material count, emission and shading, unique clip targets and correct channel for each object. Check that a left speaker never drives the right speaker's cone. Test silence, isolated channels, stereo and peak levels when possible. Confirm whole-mix effects still respond, absent channels stay idle, and switching Sound FX off leaves ordinary motion and spatial placement independent.
+
+Report the selected layout, marker count, signal-to-object assignments, checks performed and any untested playback cases. Distinguish static GLB checks from audio playback tests. Never claim to have heard or seen a response that you only inferred from names.
 
 Inspect and deliver
 

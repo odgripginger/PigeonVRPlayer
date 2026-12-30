@@ -13,6 +13,7 @@ sections = {
     "Place spatial speakers": "speakers",
     "Add soundtrack effects": "effects",
     "Export a portable GLB": "export",
+    "Validate audio routing": "audio-checks",
     "Inspect and deliver": "checks",
 }
 assert [b for b in blocks if b in sections] == list(sections)
