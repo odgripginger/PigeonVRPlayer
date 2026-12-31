@@ -31,6 +31,7 @@
       <ul>
         <li><a href="#app-data">History and folders</a></li>
         <li><a href="#network">Servers and IPTV</a></li>
+        <li><a href="#browser">Browser and downloads</a></li>
         <li><a href="#theaters">Theaters and subtitles</a></li>
         <li><a href="#reset">Reset the app</a></li>
         <li><a href="#screenshots">Screenshots and original files</a></li>
@@ -40,13 +41,14 @@
       </ul>
     </nav>
     <article class="resource-content">
-      <p class="effective">Effective <time datetime="2026-12-29">December 29, 2026</time></p>
+      <p class="effective">Effective <time datetime="2026-12-30">December 30, 2026</time></p>
       <section id="app-data">
         <h2>Remove history or folder access</h2>
         <p>These steps remove entries from PigeonVR on the headset you’re using. Repeat them on any other headset or profile where you used the app.</p>
         <ol>
+          <li><strong>Video permission.</strong> In Quest Settings, find PigeonVR Player under app permissions and turn off video access. If you granted selected access, you can use <strong>Open file → On headset → Change selection</strong> where available. Changing video access leaves saved history and separate folder permissions in place.</li>
           <li><strong>Watch history.</strong> Open <strong>Open file → Recently played</strong> and use the remove button beside each title you want to forget. You can also remove unfinished titles from <strong>Continue watching</strong>. This removes the saved progress for that entry. Playing the movie again can create a new entry.</li>
-          <li><strong>Local folders.</strong> In <strong>Open file</strong>, use the remove button next to the folder in the sidebar. For theater folders, open <strong>Environments → Custom theaters → Import .glb</strong> and remove the folder there too.</li>
+          <li><strong>Local folders.</strong> In <strong>Open file</strong>, use the remove button next to the folder in the sidebar. For theater folders, open <strong>Environments → Custom theaters → Import .glb</strong> and remove the folder there too. To stop automatic model searches in a folder, remove all saved shortcuts to it and to any parent folders that include it.</li>
           <li><strong>Read access.</strong> A folder can stay accessible while another saved folder entry or movie in your history still uses it. Remove those entries too. To clear remaining settings such as per-movie layout and subtitle timing, <a href="#reset">reset the app</a>.</li>
         </ol>
         <p>Your original videos, subtitle files and folders stay where you stored them.</p>
@@ -57,6 +59,13 @@
         <p><strong>IPTV, if available.</strong> In <strong>Open file → IPTV → Favorites</strong>, clear the star beside each channel you want to remove. Return to IPTV and choose Delete beside the playlist to remove its saved entry and cached channels. Favorites are stored separately. Deleting a playlist leaves its favorites in place.</p>
         <p>Removing a connection or playlist leaves the server, provider account and any original playlist file unchanged.</p>
       </section>
+      <section id="browser">
+        <h2>Clear browsing data and remove downloads</h2>
+        <p><strong>Tabs and site data.</strong> Choose <strong>Browser → More → Clear browsing data → Clear data</strong>. This closes tabs and clears recent sites, cookies, browser cache and web storage. It can sign you out of websites and embedded YouTube. Turn off <strong>Remember recent sites</strong> to stop saving that list across sessions.</p>
+        <p><strong>Favorites.</strong> Open a saved site and choose <strong>More → Remove favorite</strong>. Favorites survive clearing browsing data. Cached site icons can remain until you <a href="#reset">reset app data</a>.</p>
+        <p><strong>Offline videos.</strong> Open <strong>Browser → Downloads</strong>. Pause an active or queued transfer first. Choose <strong>Remove download</strong> and confirm <strong>Delete</strong> to remove the full or partial file and its download record. Remove any watch history separately.</p>
+        <p>Closing a temporary tab or clearing browsing data leaves downloaded videos and <a href="#theaters">imported theaters</a> in the app. To delete AI chats or other information held by websites, use the provider’s account controls.</p>
+      </section>
       <section id="theaters">
         <h2>Remove theaters and downloaded captions</h2>
         <p><strong>Custom theaters.</strong> Open <strong>Environments → Custom theaters → My theaters</strong>, select a room and confirm <strong>Delete</strong>. This removes the app’s copy and associated cached files. Delete the original GLB separately if you no longer need it. For preloaded rooms, supported builds remember which rooms you removed.</p>
@@ -64,7 +73,7 @@
       </section>
       <section id="reset">
         <h2>Clear all local app data</h2>
-        <p><strong>Before you reset</strong>, keep a separate copy of any imported theater you want to use again. A reset removes local history, saved connections, settings, imported room copies, cached subtitles, in-app web storage and other private app files.</p>
+        <p><strong>Before you reset</strong>, keep a separate copy of any imported theater you want to use again. A reset removes local history, saved connections, settings, imported room copies, offline video downloads, cached subtitles, in-app web storage and other private app files.</p>
         <ol>
           <li>Close PigeonVR Player. If your headset offers a control to clear or delete the app’s data under <strong>Settings → Storage</strong>, select it for PigeonVR Player. Clearing only the cache leaves saved settings and history in place.</li>
           <li>If that control isn’t available, open the Quest <strong>App library</strong>, press and hold <strong>PigeonVR Player</strong>, then choose <strong>Remove from library → Uninstall</strong>. Hiding the app leaves its data on the headset. See <a href="https://www.meta.com/help/quest/3653826711413616/">Meta’s app management instructions</a>.</li>
