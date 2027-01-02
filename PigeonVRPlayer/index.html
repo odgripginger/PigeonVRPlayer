@@ -8,7 +8,7 @@
   <title>PigeonVR Player for Meta Quest | AI 2D to 3D &amp; VR Video</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PigeonVR Player · Same film. New depth.">
+  <meta property="og:title" content="PigeonVR Player for Meta Quest | AI 2D to 3D &amp; VR Video">
   <meta property="og:description" content="Turn 2D movies into 3D on your headset, stream from your PC and bring your own theater to Meta Quest.">
   <meta property="og:url" content="https://rosettaindia.com/PigeonVRPlayer">
   <meta property="og:image" content="https://rosettaindia.com/PigeonVRPlayer/assets/custom-theaters-share.jpg">
@@ -16,6 +16,33 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/PigeonVRPlayer/assets/pigeon-player-icon.png">
   <link rel="stylesheet" href="/PigeonVRPlayer/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://rosettaindia.com/PigeonVRPlayer#app",
+  "name": "PigeonVR Player",
+  "url": "https://rosettaindia.com/PigeonVRPlayer",
+  "operatingSystem": "Meta Horizon OS",
+  "applicationCategory": "MultimediaApplication",
+  "image": "https://rosettaindia.com/PigeonVRPlayer/assets/custom-theaters-share.jpg",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://rosettaindia.com/#studio",
+    "name": "Rosetta Studios",
+    "url": "https://rosettaindia.com/"
+  },
+  "installUrl": "https://www.meta.com/experiences/pigeonvr-player/1457178164142179/",
+  "featureList": [
+    "AI 2D to 3D",
+    "VR180 and VR360 playback",
+    "AI Passthrough",
+    "My Nest",
+    "Offline video downloads",
+    "SMB streaming"
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +66,7 @@
       sizes="(max-width: 44rem) 100vw, (max-width: 83rem) 92vw, 77rem" alt="" width="1672" height="941" fetchpriority="high">
     <img class="hero-mascot" src="/PigeonVRPlayer/assets/pigeon-mascot.webp" alt="" width="512" height="512">
     <div class="hero-content">
-      <p class="eyebrow">Meta Quest · Early Access</p>
+      <p class="eyebrow">PigeonVR Player · Meta Quest</p>
       <h1 id="hero-title">Same film.<br><span>New depth.</span></h1>
       <p class="hero-description">Watch your 2D movies in 3D with real-time AI on Meta Quest. Play native 3D and VR video, stream from your PC or settle into a theater you designed.</p>
       <div class="hero-actions">
@@ -77,12 +104,27 @@
   <section class="catalog wrap" id="features" aria-labelledby="catalog-title">
     <div>
       <p class="eyebrow">PigeonVR Player</p>
-      <h2 id="catalog-title">All features</h2>
-      <p>Explore what you can play and how to set up your screen, sound and surroundings.</p>
+      <h2 id="catalog-title">VR video player features</h2>
+      <p>In PigeonVR 1.0.3, you can create a personal theater, try AI Passthrough and spot 3D videos by their stereo badges.</p>
       <a href="/PigeonVRPlayer/support">Open the player guide <span aria-hidden="true">→</span></a>
     </div>
     <div class="chapters">
       <details open>
+        <summary>My Nest · Your personal theater</summary>
+        <p>Describe the room you want to watch movies in. Use the My Nest prompt with ChatGPT or Claude, then open the generated GLB file in PigeonVR. Once saved, your room works offline.</p>
+        <a href="/PigeonVRPlayer/support#my-nest">Set My Nest as your startup room →</a>
+      </details>
+      <details>
+        <summary>AI Passthrough</summary>
+        <p>Try a dance clip filmed against a busy background. Experimental AI masking separates the dancer from the scene on your headset, so you can see them in your room. Fast movement can soften the edges.</p>
+        <a href="/PigeonVRPlayer/support#ai-passthrough">Try AI masking on Quest →</a>
+      </details>
+      <details>
+        <summary>Headset library &amp; offline downloads</summary>
+        <p>Browse videos by thumbnail in <strong>Videos on headset</strong>. Use the built-in browser to download a compatible video from a direct link, then play it without Wi-Fi.</p>
+        <a href="/PigeonVRPlayer/support#downloads">Save a movie for offline playback →</a>
+      </details>
+      <details>
         <summary>Files, streams &amp; watch history</summary>
         <p>Open a single video or save a folder on your Quest. Browse SMB, WebDAV and DLNA servers, paste a direct video or HLS link, or open a supported YouTube link in the embedded player.</p>
         <p>Send a movie from Stremio or another Android app. Pick up an unfinished local movie in <strong>Continue watching</strong> or replay a favorite from <strong>Recently played</strong>.</p>
@@ -119,9 +161,9 @@
         <a href="/PigeonVRPlayer/support#controls">Learn the controls →</a>
       </details>
       <details>
-        <summary>In testing · IPTV and more</summary>
-        <p>Newer test builds add live IPTV playlists and favorite channels, resume for compatible Stremio streams, caption styling and positioning, and a one-tap 3D switch. Some builds include a pack of five extra theaters.</p>
-        <a href="/PigeonVRPlayer/support#preview">Check test build features →</a>
+        <summary>Live IPTV, Stremio &amp; caption controls</summary>
+        <p>Load your own M3U playlist and save favorite channels. Resume compatible Stremio movies and episodes, adjust caption size and position, or switch on AI 3D with one tap.</p>
+        <a href="/PigeonVRPlayer/support#preview">Set up IPTV and playback controls →</a>
       </details>
     </div>
   </section>

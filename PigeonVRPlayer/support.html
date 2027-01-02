@@ -3,12 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn how to turn on AI 2D to 3D, open videos, set up streaming and adjust your cinema, audio and subtitles on Meta Quest.">
+  <meta name="description" content="Set up PigeonVR Player on Meta Quest. Create My Nest, download videos, try AI Passthrough, stream from a PC and troubleshoot 3D playback.">
   <meta name="theme-color" content="#100d17">
-  <title>Support | PigeonVR Player</title>
+  <title>PigeonVR Player Setup &amp; Troubleshooting | Meta Quest</title>
   <link rel="canonical" href="https://rosettaindia.com/PigeonVRPlayer/support">
   <link rel="icon" type="image/png" href="/PigeonVRPlayer/assets/pigeon-player-icon.png">
   <link rel="stylesheet" href="/PigeonVRPlayer/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PigeonVR Player Setup &amp; Troubleshooting | Meta Quest">
+  <meta property="og:description" content="Create My Nest, download videos, try AI Passthrough and troubleshoot 3D playback on Quest.">
+  <meta property="og:url" content="https://rosettaindia.com/PigeonVRPlayer/support">
+  <meta property="og:image" content="https://rosettaindia.com/PigeonVRPlayer/assets/custom-theaters-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "PigeonVR Player support",
+  "url": "https://rosettaindia.com/PigeonVRPlayer/support",
+  "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://rosettaindia.com/PigeonVRPlayer#app",
+    "name": "PigeonVR Player",
+    "url": "https://rosettaindia.com/PigeonVRPlayer"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://rosettaindia.com/#studio",
+    "name": "Rosetta Studios",
+    "url": "https://rosettaindia.com/"
+  }
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,14 +48,17 @@
 <main id="main" class="resource wrap">
   <header class="resource-heading">
     <p class="eyebrow">PigeonVR Player</p>
-    <h1>Support</h1>
-    <p>Learn how to turn on AI 2D to 3D, open videos, set up streaming and adjust your cinema, audio and subtitles on Meta Quest.</p>
+    <h1>PigeonVR Player support</h1>
+    <p>Set up PigeonVR Player on Meta Quest. Create My Nest, download videos, try AI Passthrough, stream from a PC and troubleshoot 3D playback.</p>
   </header>
   <div class="resource-layout">
     <nav class="outline" aria-label="On this page">
       <p>On this page</p>
       <ul>
       <li><a href="#ai-2d-to-3d">AI 2D to 3D</a></li>
+      <li><a href="#my-nest">Create My Nest</a></li>
+      <li><a href="#downloads">Offline downloads</a></li>
+      <li><a href="#ai-passthrough">AI Passthrough</a></li>
       <li><a href="#sources">Files, links and history</a></li>
       <li><a href="#smb">Set up SMB streaming</a></li>
       <li><a href="#formats">3D, Blu-ray and VR video</a></li>
@@ -37,7 +66,7 @@
       <li><a href="#theaters">Import a custom theater</a></li>
       <li><a href="#audio">Audio and subtitles</a></li>
       <li><a href="#controls">Controls and screenshots</a></li>
-      <li><a href="#preview">Test build features</a></li>
+      <li><a href="#preview">IPTV and playback controls</a></li>
       <li><a href="#playback">Playback troubleshooting</a></li>
       <li><a href="#compatibility">Compatibility and availability</a></li>
       <li><a href="#report">Reporting an issue</a></li>
@@ -52,12 +81,33 @@
   <ol>
     <li>Start an unprotected 2D movie. For version 1.0.1, use standard dynamic range (SDR) video. Try a local file, a compatible stream, a network share or an unencrypted 2D Blu-ray title.</li>
     <li>Choose <strong>Cinema</strong> under <strong>View → Projection</strong>. In version 1.0.1, open the <strong>2D → 3D</strong> tab in View. Start with <strong>Subtle</strong> or choose <strong>Standard</strong> for more depth.</li>
-    <li>Choose <strong>Off</strong> to return to 2D. In this version, the effect resets when you open another movie. If your remote has a <strong>⚡3D</strong> button, see the <a href="#preview">newer controls</a>.</li>
+    <li>Choose <strong>Off</strong> to return to 2D. In version 1.0.1, the effect resets when you open another movie. If your remote has a <strong>⚡3D</strong> button, see the <a href="#preview">newer controls</a>.</li>
   </ol>
   <h3>Why is conversion unavailable?</h3>
   <p>Check that playback has started and the eye layout is 2D. Native stereo, immersive projections, protected content and embedded YouTube videos are excluded. Curved screens and Passthrough Video work in Cinema.</p>
   <h3>Why does the picture change?</h3>
   <p>Auto adjusts resolution to keep playback smooth. A compatible 4K source can target up to 3840 × 2160 per eye. The player may lower the resolution or return to 2D under sustained load. Fast motion, fine edges and captions baked into the picture can cause artifacts.</p>
+</section>
+<section id="my-nest">
+  <h2>Create a personal theater with My Nest</h2>
+  <ol>
+    <li>In PigeonVR Player 1.0.3, open <strong>Environments → My Nest → Create</strong>.</li>
+    <li>Choose ChatGPT or Claude. Sign in if prompted. If the chat opens empty, paste the copied prompt and describe your room.</li>
+    <li>Tap <strong>MyPersonalRoom_PigeonVR.glb</strong> in the chat and choose <strong>Use as My Nest</strong>. PigeonVR checks the file before saving and opening it.</li>
+    <li>Return to My Nest and set <strong>Default</strong> to <strong>Yes</strong> to start there every time. Choose <strong>Load</strong> to open the saved room offline.</li>
+  </ol>
+  <p>Already have a GLB file? <a href="#theaters">Import a custom theater</a> to keep it in My theaters.</p>
+</section>
+<section id="downloads">
+  <h2>Download a video for offline playback</h2>
+  <p>Open or paste a direct video link in the PigeonVR browser and choose <strong>Download</strong>. Use a file you have permission to save. If the button is missing, check that the link points to a supported video file instead of a webpage.</p>
+  <p>Open <strong>More → Downloads</strong> to check progress. Once the download finishes, select <strong>Play</strong>. You can close the original tab and return to Downloads later.</p>
+  <p>For videos already on your Quest, open <strong>Videos on headset</strong> and allow video access when prompted. Use the thumbnails and stereo badges to find your movie.</p>
+</section>
+<section id="ai-passthrough">
+  <h2>Try AI Passthrough without a green screen</h2>
+  <p>Play a clip with a person in view. Open <strong>View → Mask</strong> and turn on <strong>AI (Exp)</strong>. The headset estimates which parts of the video show people and lets you see your room behind them. Embedded YouTube playback is excluded.</p>
+  <p>If hair or moving hands flicker, switch off AI and compare playback. For footage with a solid background, try a <a href="#formats">color mask</a>. Turn off AI Passthrough before using <a href="#ai-2d-to-3d">AI 2D to 3D</a>.</p>
 </section>
 <section id="sources">
   <h2>Open files, links and recent movies</h2>
@@ -132,8 +182,8 @@
   <p>Tap the camera at the top right. Find the watermarked 1920 × 1080 PNG in <strong>Pictures/PigeonVR</strong>. The capture uses the left eye for 3D and omits the remote, system UI and passthrough background. Embedded YouTube videos and protected surfaces can’t be captured.</p>
 </section>
 <section id="preview">
-  <h2>Features in newer test builds</h2>
-  <p>These controls may differ from version 1.0.1 and may be missing from your store build.</p>
+  <h2>Live IPTV and playback controls</h2>
+  <p>Menu options vary by app version. Check for updates if you don’t see a control.</p>
   <p><strong>AI 3D.</strong> Tap <strong>⚡3D</strong> beside Presets to toggle Standard depth. Hover to see the active model, resolution or reason conversion is unavailable. The player remembers your choice, skips incompatible video and can estimate depth from an SDR copy of HDR footage.</p>
   <p><strong>Live IPTV.</strong> Open <strong>Open file → IPTV</strong> and load your own local M3U playlist or add an HTTPS playlist URL. Use Channels, previous and next, or mark favorites. Refresh a playlist when the channel list changes.</p>
   <p><strong>Stream history.</strong> Compatible seekable streams, including Stremio movies and episodes, can appear in Continue watching and Recently played with a title and timestamp.</p>
